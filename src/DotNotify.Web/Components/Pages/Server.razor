@@ -1,0 +1,160 @@
+@page "/servers/{Id}"
+@attribute [Authorize]
+@inherits PageBase
+@inject GuildAdminService Admin
+@inject IDiscordGateway Discord
+@inject IRoadDataStore Store
+@inject PluginManager Plugins
+@inject IDialogService Dialogs
+
+<PageTitle>@(_name ?? "Server")</PageTitle>
+<p class="crumb"><a href="/servers">My servers</a></p>
+@if (_problem is not null)
+{
+    <div class="empty"><h1>You can't open this server</h1><p>@_problem</p></div>
+}
+else if (_subscriptions is null)
+{
+    <p class="sub">Loading…</p>
+}
+else
+{
+    <h1>@_name</h1>
+
+    <section>
+        <div class="head"><h2>Notifications</h2>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="Busy" OnClick="() => EditAsync(null)">Add notification</MudButton></div>
+        @if (_subscriptions.Count == 0)
+        {
+            <div class="empty small"><p>Nothing is posted in this server yet. Add a notification to choose passes and a channel.</p></div>
+        }
+        else
+        {
+            <div class="list">
+                @foreach (var s in _subscriptions)
+                {
+                    <div class="item" @key="s.Id">
+                        <div class="row">
+                            <div>
+                                <h3>@What(s) <span class="to">to</span> #@ChannelName(s.ChannelId)</h3>
+                                <p class="meta">@Detail(s)</p>
+                            </div>
+                            @if (s.Paused) { <span class="pill s-unknown">Paused</span> }
+                        </div>
+                        @if (s.PauseReason is { } reason) { <div class="notice warn">@reason Fix this, then resume.</div> }
+                        <div class="actions">
+                            <MudButton Size="Size.Small" Disabled="Busy" OnClick="() => EditAsync(s)">Edit</MudButton>
+                            <MudButton Size="Size.Small" Disabled="Busy" OnClick="() => TestAsync(s)">Send test</MudButton>
+                            <MudButton Size="Size.Small" Disabled="Busy" OnClick="() => PauseAsync(s)">@(s.Paused ? "Resume" : "Pause")</MudButton>
+                            <MudButton Size="Size.Small" Disabled="Busy" Color="Color.Error" OnClick="() => RemoveAsync(s)">Remove</MudButton>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </section>
+
+    <section>
+        <h2>Plugins and commands</h2>
+        <p class="sub">Turning a plugin off also stops its notifications and commands in this server.</p>
+        <div class="list">
+            @foreach (var x in _switches)
+            {
+                <div class="item row" @key="(x.Type, x.Key)">
+                    <div><h3>@x.Name</h3><p class="meta">@x.Description</p></div>
+                    <MudSwitch T="bool" Value="x.Enabled" ValueChanged="on => SwitchAsync(x.Type, x.Key, on)" Color="Color.Primary" Disabled="Busy" aria-label="@x.Name" />
+                </div>
+            }
+        </div>
+    </section>
+
+    <section>
+        <div class="head"><h2>Recent messages</h2><MudButton Size="Size.Small" Disabled="Busy" OnClick="() => TryAsync(LoadAsync)">Reload</MudButton></div>
+        @if (_deliveries.Count == 0)
+        {
+            <p class="sub">No updates have been posted yet.</p>
+        }
+        else
+        {
+            <div class="table"><table>
+                <thead><tr><th>When</th><th>About</th><th>Channel</th><th>Result</th></tr></thead>
+                <tbody>
+                @foreach (var d in _deliveries)
+                {
+                    <tr><td><Ago At="d.At" /></td><td>@d.Report</td><td>#@ChannelName(d.ChannelId)</td><td>@State(d)</td></tr>
+                }
+                </tbody>
+            </table></div>
+        }
+    </section>
+}
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+    ulong _guild;
+    string? _name, _problem;
+    IReadOnlyList<Subscription>? _subscriptions;
+    IReadOnlyList<(string Type, string Key, string Name, string Description, bool Enabled)> _switches = [];
+    IReadOnlyList<DeliveryView> _deliveries = [];
+    Dictionary<(string, string), string> _names = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        ulong.TryParse(Id, out _guild);
+        _name = Discord.Guilds.FirstOrDefault(g => g.Id == _guild)?.Name;
+        try { await LoadAsync(); }
+        catch (UserErrorException e) { _problem = e.Message; }
+    }
+
+    async Task LoadAsync()
+    {
+        var subscriptions = await Admin.ListAsync(Me, _guild, Gone);
+        _switches = await Admin.GetSwitchesAsync(Me, _guild, Gone);
+        _deliveries = await Admin.GetDeliveriesAsync(Me, _guild, Gone);
+        _names = (await Store.GetReportsAsync(cancellationToken: Gone)).ToDictionary(r => (r.Report.SourceId, r.Report.Id), r => r.Report.Name);
+        _subscriptions = subscriptions;
+    }
+
+    async Task EditAsync(Subscription? s)
+    {
+        var dialog = await Dialogs.ShowAsync<SubscriptionDialog>(s is null ? "Add notification" : "Edit notification",
+            new DialogParameters<SubscriptionDialog> { { d => d.GuildId, _guild }, { d => d.Existing, s }, { d => d.Me, Me } },
+            new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true, BackdropClick = false });
+        if (await dialog.Result is { Canceled: false }) await TryAsync(LoadAsync, "Notification saved.");
+    }
+
+    Task TestAsync(Subscription s) => TryAsync(() => Admin.TestAsync(Me, _guild, s.Id, Gone), "Test message posted.");
+    Task PauseAsync(Subscription s) => TryAsync(async () => { await Admin.SetPausedAsync(Me, _guild, s.Id, !s.Paused, Gone); await LoadAsync(); });
+
+    async Task RemoveAsync(Subscription s)
+    {
+        if (await Dialogs.ShowMessageBoxAsync("Remove notification?", $"{What(s)} will no longer be posted to #{ChannelName(s.ChannelId)}.", "Remove", cancelText: "Cancel") != true) return;
+        await TryAsync(async () => { await Admin.RemoveAsync(Me, _guild, s.Id, Gone); await LoadAsync(); }, "Notification removed.");
+    }
+
+    Task SwitchAsync(string type, string key, bool on) =>
+        TryAsync(async () => { await Admin.SetSwitchAsync(Me, _guild, Enum.Parse<GuildItemType>(type), key, on, Gone); await LoadAsync(); });
+
+    string ChannelName(ulong id) => Discord.GetChannels(_guild).FirstOrDefault(c => c.Id == id)?.Name ?? "deleted channel";
+
+    string What(Subscription s)
+    {
+        var names = s.ReportIds.Select(r => _names.GetValueOrDefault((s.SourceId, r), r)).ToList();
+        var source = Plugins.Sources.FirstOrDefault(x => x.Info.Id == s.SourceId)?.Info.Name ?? $"{s.SourceId} (not running)";
+        return (names.Count switch { 0 => source, <= 3 => string.Join(", ", names), _ => $"{names[0]} and {names.Count - 1} more" }) + (s.Road is { } road ? $" on {road}" : "");
+    }
+
+    string Detail(Subscription s) => string.Join(" · ", new[]
+    {
+        SubscriptionDialog.LevelName(s.MinStatus), s.Detail == ChangeDetail.StatusOnly ? "Status and restriction changes only" : "Every change",
+        s.PingRoleId is { } role ? $"Pings @{Discord.GetRoles(_guild).FirstOrDefault(r => r.Id == role)?.Name ?? "deleted role"}" : null,
+    }.OfType<string>());
+
+    static string State(DeliveryView d) => d.State switch
+    {
+        DeliveryState.Sent => "Posted",
+        DeliveryState.Pending or DeliveryState.Sending => d.Error is null ? "Waiting to post" : $"Trying again: {d.Error}",
+        _ => $"Not posted: {d.Error}",
+    };
+}

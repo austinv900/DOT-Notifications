@@ -1,0 +1,98 @@
+@inject GuildAdminService Admin
+@inject IDiscordGateway Discord
+@inject PluginManager Plugins
+@inject IRoadDataStore Store
+
+<MudDialog>
+    <DialogContent>
+        <div class="form">
+            <MudSelect T="string" Value="_source" ValueChanged="SourceChangedAsync" Label="What to post" Variant="Variant.Outlined">
+                @foreach (var s in Plugins.Sources) { <MudSelectItem T="string" Value="s.Info.Id">@s.Info.Name</MudSelectItem> }
+            </MudSelect>
+            @if (_passes.Count > 0)
+            {
+                <MudSelect T="string" MultiSelection="true" @bind-SelectedValues="_chosen" Label="Passes" Variant="Variant.Outlined" Placeholder="All passes" HelperText="Leave empty for all passes"
+                           ToStringFunc="@(id => _passes.FirstOrDefault(p => p.Id == id).Name)">
+                    @foreach (var p in _passes) { <MudSelectItem T="string" Value="p.Id">@p.Name</MudSelectItem> }
+                </MudSelect>
+            }
+            else
+            {
+                <MudTextField T="string" @bind-Value="_road" Label="Road (optional)" Placeholder="I-90" HelperText="Leave empty for all roads" Variant="Variant.Outlined" MaxLength="50" />
+            }
+            <MudSelect T="ulong" @bind-Value="_channel" Label="Channel" Variant="Variant.Outlined" ToStringFunc="@(id => id == 0 ? "" : "#" + _channels.FirstOrDefault(c => c.Id == id)?.Name)">
+                @foreach (var c in _channels) { <MudSelectItem T="ulong" Value="c.Id" Disabled="!c.CanPost">#@c.Name@(c.CanPost ? "" : " (bot can't post here)")</MudSelectItem> }
+            </MudSelect>
+            <MudSelect T="RoadStatus" @bind-Value="_level" Label="How serious" Variant="Variant.Outlined" ToStringFunc="LevelName" HelperText="You also hear when it gets better again">
+                @foreach (var l in Levels) { <MudSelectItem T="RoadStatus" Value="l">@LevelName(l)</MudSelectItem> }
+            </MudSelect>
+            <MudSelect T="ulong" @bind-Value="_role" Label="Ping a role" Variant="Variant.Outlined" ToStringFunc="@(id => id == 0 ? "Nobody" : "@" + _roles.FirstOrDefault(r => r.Id == id)?.Name)"
+                       HelperText="@(_roles.FirstOrDefault(r => r.Id == _role) is { Mentionable: false } ? "Discord won't notify this role until you allow anyone to mention it in the role's settings" : null)">
+                <MudSelectItem T="ulong" Value="0">Nobody</MudSelectItem>
+                @foreach (var r in _roles) { <MudSelectItem T="ulong" Value="r.Id">@@@r.Name</MudSelectItem> }
+            </MudSelect>
+            <MudCheckBox T="bool" @bind-Value="_statusOnly" Color="Color.Primary">Skip changes that only affect weather or wording</MudCheckBox>
+            @if (_error is not null) { <div class="notice warn" role="alert">@_error</div> }
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="() => Dialog.Cancel()">Cancel</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="_busy" OnClick="SaveAsync">Save</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    public static readonly RoadStatus[] Levels = [RoadStatus.Unknown, RoadStatus.Advisory, RoadStatus.TractionAdvised, RoadStatus.ChainsRequired, RoadStatus.Closed];
+    public static string LevelName(RoadStatus s) => s switch
+    {
+        RoadStatus.Unknown or RoadStatus.Open => "Everything", RoadStatus.Advisory => "Advisory or worse", RoadStatus.TractionAdvised => "Traction tires advised or worse",
+        RoadStatus.TractionRequired => "Traction tires required or worse", RoadStatus.ChainsRequired => "Chains required or closed", _ => "Closures only",
+    };
+
+    [CascadingParameter] IMudDialogInstance Dialog { get; set; } = null!;
+    [Parameter] public ulong GuildId { get; set; }
+    [Parameter] public Subscription? Existing { get; set; }
+    [Parameter] public Actor Me { get; set; } = null!;
+
+    string _source = "";
+    string? _road, _error;
+    IReadOnlyCollection<string> _chosen = [];
+    List<(string Id, string Name)> _passes = [];
+    IReadOnlyList<ChannelInfo> _channels = [];
+    IReadOnlyList<RoleInfo> _roles = [];
+    ulong _channel, _role;
+    RoadStatus _level;
+    bool _statusOnly, _busy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _channels = Discord.GetChannels(GuildId);
+        _roles = Discord.GetRoles(GuildId);
+        await SourceChangedAsync(Existing?.SourceId ?? Plugins.Sources.FirstOrDefault()?.Info.Id ?? "");
+        if (Existing is not { } s) return;
+        (_chosen, _road, _channel, _role, _level, _statusOnly) = ([.. s.ReportIds], s.Road, s.ChannelId, s.PingRoleId ?? 0, s.MinStatus, s.Detail == ChangeDetail.StatusOnly);
+    }
+
+    async Task SourceChangedAsync(string source)
+    {
+        _source = source;
+        _chosen = [];
+        _passes = [.. (await Store.GetReportsAsync(ReportKind.MountainPass, source)).Select(r => (r.Report.Id, r.Report.Name))];
+    }
+
+    async Task SaveAsync()
+    {
+        (_busy, _error) = (true, null);
+        try
+        {
+            await Admin.SaveAsync(Me, GuildId, Existing?.Id, new SubscriptionInput
+            {
+                SourceId = _source, ReportIds = [.. _chosen], Road = _passes.Count > 0 ? null : _road, ChannelId = _channel, MinStatus = _level,
+                Detail = _statusOnly ? ChangeDetail.StatusOnly : ChangeDetail.All, PingRoleId = _role == 0 ? null : _role,
+            }, default);
+            Dialog.Close(DialogResult.Ok(true));
+        }
+        catch (UserErrorException e) { _error = e.Message; }
+        finally { _busy = false; }
+    }
+}

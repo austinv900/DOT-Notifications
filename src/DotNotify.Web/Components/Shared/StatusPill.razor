@@ -1,0 +1,2 @@
+<span class="pill s-@Status.ToString().ToLowerInvariant()">@ChangeRules.StatusText(Status)</span>
+@code { [Parameter, EditorRequired] public RoadStatus Status { get; set; } }

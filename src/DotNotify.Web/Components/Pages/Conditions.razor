@@ -1,0 +1,121 @@
+@page "/"
+@inherits PageBase
+@inject IRoadDataStore Store
+@inject PluginManager Plugins
+
+<PageTitle>Road conditions</PageTitle>
+<div class="head">
+    <div>
+        <h1>Road conditions</h1>
+        @if (_reports is { Count: > 0 } r)
+        {
+            <p class="sub">Checked <Ago At="r.Max(x => x.LastChecked)" />. Always check with the DOT before you travel.</p>
+        }
+    </div>
+    <MudTextField T="string" @bind-Value="_search" Immediate="true" DebounceInterval="150" Label="Filter by pass or road" Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true" Class="filter" />
+</div>
+
+@if (LoginFailed)
+{
+    <div class="notice warn" role="alert">Signing in with Discord didn't work. Try again.</div>
+}
+@if (_reports is null)
+{
+    <p class="sub">Loading…</p>
+}
+else if (_reports.Count == 0)
+{
+    <div class="empty"><h2>No data yet</h2><p>@(Plugins.Sources.Count == 0 ? "No data sources are running." : "The first check is under way. This page updates by itself.")</p></div>
+}
+else
+{
+    @if (_reports.Any(r => r.Stale))
+    {
+        <div class="notice warn" role="status">Some data may be out of date, because the latest check of @string.Join(", ", _reports.Where(r => r.Stale).Select(r => r.SourceName).Distinct()) failed.</div>
+    }
+    var passes = Shown.Where(r => r.Report.Kind == ReportKind.MountainPass).ToList();
+    var alerts = Shown.Where(r => r.Report.Kind != ReportKind.MountainPass).ToList();
+
+    <h2>Mountain passes <span class="count">@passes.Count</span></h2>
+    <div class="cards">
+        @foreach (var p in passes)
+        {
+            <article class="card edge s-@p.Report.Status.ToString().ToLowerInvariant()" @key="ReportKey(p)">
+                <div class="row"><h3>@p.Report.Name</h3><StatusPill Status="p.Report.Status" /></div>
+                @if (p.Report.RoadCondition is { } road) { <p>@road</p> }
+                @foreach (var x in p.Report.Restrictions.Where(x => x.Status != RoadStatus.Open))
+                {
+                    <p><b>@x.Direction:</b> @x.Text</p>
+                }
+                <p class="meta">@string.Join(" · ", Facts(p.Report))</p>
+            </article>
+        }
+    </div>
+
+    <h2>Road alerts <span class="count">@alerts.Count</span></h2>
+    <div class="list">
+        @foreach (var a in _all ? alerts : alerts.Take(15))
+        {
+            <article class="item" @key="ReportKey(a)">
+                <div class="row"><h3>@a.Report.Name</h3><StatusPill Status="a.Report.Status" /></div>
+                <p class="pre">@(a.Report.Details ?? a.Report.RoadCondition)</p>
+                @if (a.Report.UpdatedAt is { } u) { <p class="meta">Updated by the DOT <Ago At="u" /></p> }
+            </article>
+        }
+    </div>
+    @if (!_all && alerts.Count > 15)
+    {
+        <MudButton Variant="Variant.Outlined" OnClick="() => _all = true" Class="mt-3">Show all @alerts.Count alerts</MudButton>
+    }
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "login")] string? Login { get; set; }
+    bool LoginFailed => Login == "failed";
+    IReadOnlyList<StoredReport>? _reports;
+    string? _search;
+    bool _all;
+
+    IEnumerable<StoredReport> Shown => _reports!
+        .Where(r => string.IsNullOrWhiteSpace(_search) || r.Report.Name.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase)
+            || r.Report.Road is { } road && ChangeRules.RoadKey(_search) is { Length: > 0 } key && ChangeRules.RoadKey(road).Contains(key))
+        .OrderByDescending(r => Rank(r.Report.Status))
+        .ThenByDescending(r => r.Report.Kind == ReportKind.MountainPass ? null : r.Report.UpdatedAt).ThenBy(r => r.Report.Name);
+
+    // Not knowing deserves more attention than a pass that is known to be open.
+    static double Rank(RoadStatus s) => s == RoadStatus.Unknown ? 1.5 : (double)s;
+
+    static string ReportKey(StoredReport r) => Core.Commands.ReportKey.Of(r.Report);
+
+    static IEnumerable<string> Facts(RoadReport r)
+    {
+        yield return r.State;
+        if (r.TemperatureF is { } t) yield return $"{t:0}°F";
+        if (r.Weather is { } w) yield return w.TrimEnd('.');
+        if (r.ElevationFeet is > 0) yield return $"{r.ElevationFeet:N0} ft";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        await LoadAsync();
+        _ = RefreshAsync();
+    }
+
+    async Task LoadAsync() => _reports = await Store.GetReportsAsync(cancellationToken: Gone);
+
+    async Task RefreshAsync()
+    {
+        try
+        {
+            while (true)
+            {
+                // Quick while waiting for the first data, then once a minute.
+                await Task.Delay(TimeSpan.FromSeconds(_reports is { Count: > 0 } ? 60 : 3), Gone);
+                await InvokeAsync(async () => { await LoadAsync(); StateHasChanged(); });
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception e) { await DispatchExceptionAsync(e); }
+    }
+}

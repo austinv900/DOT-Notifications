@@ -1,0 +1,19 @@
+@if (At is { } at)
+{
+    <time datetime="@at.UtcDateTime.ToString("O")" title="@at.UtcDateTime.ToString("yyyy-MM-dd HH:mm") UTC">@Text(at)</time>
+}
+else
+{
+    <span>never</span>
+}
+@code {
+    [Parameter, EditorRequired] public DateTimeOffset? At { get; set; }
+    static string Text(DateTimeOffset at) => (DateTimeOffset.UtcNow - at) switch
+    {
+        { TotalSeconds: < 60 } => "just now",
+        { TotalMinutes: < 60 } t => $"{(int)t.TotalMinutes} min ago",
+        { TotalHours: < 48 } t => $"{(int)t.TotalHours} h ago",
+        { TotalDays: < 31 } t => $"{(int)t.TotalDays} days ago",
+        _ => "on " + at.UtcDateTime.ToString("MMM d, yyyy", CultureInfo.InvariantCulture),
+    };
+}

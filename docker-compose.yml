@@ -1,0 +1,50 @@
+name: dotnotify
+services:
+  app:
+    build: .
+    image: dotnotify
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Set it in .env}
+      DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:?Set it in .env}
+      DISCORD_CLIENT_SECRET: ${DISCORD_CLIENT_SECRET:?Set it in .env}
+      OWNER_IDS: ${OWNER_IDS:-}
+      PLUGIN_UPLOAD_PASSWORD: ${PLUGIN_UPLOAD_PASSWORD:-}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      # Change these to use a MySQL 8.4 server you already run.
+      MYSQL_HOST: ${MYSQL_HOST:-mysql}
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-dotnotify}
+      MYSQL_USER: ${MYSQL_USER:-dotnotify}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set it in .env}
+    ports:
+      - "127.0.0.1:8080:8080"   # localhost only; put an HTTPS reverse proxy in front for anything else
+    volumes:
+      - data:/data              # uploaded plugins, plugin data and encryption keys
+    depends_on:
+      mysql:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set it in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-dotnotify}
+      MYSQL_USER: ${MYSQL_USER:-dotnotify}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      # Over TCP, because the temporary server used during setup only listens on a socket.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  data:
+  mysql:

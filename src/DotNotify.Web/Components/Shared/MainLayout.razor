@@ -1,0 +1,61 @@
+@inherits LayoutComponentBase
+@inject OwnerService Owner
+@inject IDiscordGateway Discord
+
+<MudThemeProvider Theme="AppTheme.Theme" @bind-IsDarkMode="_dark" @ref="_provider" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 12 8l5 9 4-6 9 16z" fill="currentColor" /></svg><span>DOT Notifications</span></a>
+        <nav aria-label="Main">
+            <NavLink href="/" Match="NavLinkMatch.All">Conditions</NavLink>
+            <NavLink href="/servers">My servers</NavLink>
+            <AuthorizeView Context="auth">
+                @if (auth.User.ToActor() is { } a && Owner.IsOwner(a.UserId))
+                {
+                    <NavLink href="/plugins">Plugins</NavLink>
+                }
+            </AuthorizeView>
+        </nav>
+        <div class="who">
+            <AuthorizeView Context="auth">
+                <Authorized>
+                    <span class="name">@auth.User.Identity!.Name</span>
+                    <form method="post" action="/logout"><AntiforgeryToken /><button class="link">Sign out</button></form>
+                </Authorized>
+                <NotAuthorized><a class="btn small" href="/login" data-enhance-nav="false">Sign in</a></NotAuthorized>
+            </AuthorizeView>
+        </div>
+    </div>
+</header>
+<main class="wrap">
+    @if (!Discord.Ready)
+    {
+        <div class="notice warn" role="status">The bot isn't connected to Discord right now. Updates will be posted once it is back.</div>
+    }
+    <ErrorBoundary @ref="_boundary">
+        <ChildContent>@Body</ChildContent>
+        <ErrorContent>
+            <div class="empty"><h1>Something went wrong</h1><p>Reload the page. If it happens again, the bot owner can find details in the log.</p></div>
+        </ErrorContent>
+    </ErrorBoundary>
+</main>
+
+@code {
+    bool _dark;
+    MudThemeProvider _provider = null!;
+    ErrorBoundary? _boundary;
+
+    protected override void OnParametersSet() => _boundary?.Recover();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _dark = await _provider.GetSystemDarkModeAsync();
+        await _provider.WatchSystemDarkModeAsync(d => { _dark = d; return InvokeAsync(StateHasChanged); });
+        StateHasChanged();
+    }
+}

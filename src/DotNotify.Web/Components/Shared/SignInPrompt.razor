@@ -1,0 +1,6 @@
+@inject NavigationManager Nav
+<div class="empty">
+    <h1>Sign in to continue</h1>
+    <p>Use your Discord account to manage servers.</p>
+    <a class="btn" href="/login?returnUrl=@Uri.EscapeDataString("/" + Nav.ToBaseRelativePath(Nav.Uri))" data-enhance-nav="false">Sign in with Discord</a>
+</div>
