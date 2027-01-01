@@ -1,0 +1,9 @@
+{
+  "id": "wsdot",
+  "name": "Washington (WSDOT)",
+  "version": "1.0.0",
+  "description": "Mountain passes and road alerts from the Washington State Department of Transportation.",
+  "author": "DOT Notifications",
+  "assembly": "DotNotify.Plugin.Wsdot.dll",
+  "sdk": "1.0"
+}

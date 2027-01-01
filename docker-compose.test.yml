@@ -1,0 +1,24 @@
+# Runs all tests against a throwaway MySQL:  docker compose -f docker-compose.test.yml run --rm tests
+# Afterwards:                                docker compose -f docker-compose.test.yml down
+name: dotnotify-test
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: test
+    tmpfs: [/var/lib/mysql]
+    healthcheck:
+      # Over TCP, because the temporary server used during setup only listens on a socket.
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ptest"]
+      interval: 2s
+      retries: 60
+  tests:
+    build:
+      context: .
+      target: build
+    environment:
+      TEST_MYSQL: "Server=mysql;User ID=root;Password=test"
+    command: dotnet test --solution DotNotify.slnx -c Release --no-restore
+    depends_on:
+      mysql:
+        condition: service_healthy

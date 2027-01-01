@@ -1,0 +1,9 @@
+{
+  "id": "sample",
+  "name": "Sample plugin",
+  "version": "1.0.0",
+  "description": "Shows every kind of thing a plugin can add. Copy it to start your own.",
+  "author": "DOT Notifications",
+  "assembly": "SamplePlugin.dll",
+  "sdk": "1.0"
+}
