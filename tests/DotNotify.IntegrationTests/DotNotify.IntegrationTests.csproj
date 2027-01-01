@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DotNotify.Core/DotNotify.Core.csproj" />
+    <!-- Built first, then loaded from its own folder like a real plugin. -->
+    <ProjectReference Include="../../examples/SamplePlugin/SamplePlugin.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <AssemblyMetadata Include="SamplePlugin" Value="$(MSBuildThisFileDirectory)../../examples/SamplePlugin/bin/$(Configuration)/$(TargetFramework)" />
+  </ItemGroup>
+</Project>

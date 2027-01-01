@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- The bot provides the SDK at run time, so it must not be copied into the plugin. -->
+    <ProjectReference Include="../../src/DotNotify.Sdk/DotNotify.Sdk.csproj" Private="false" ExcludeAssets="runtime" />
+    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
