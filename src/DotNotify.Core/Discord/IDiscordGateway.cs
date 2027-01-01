@@ -16,6 +16,9 @@ public interface IDiscordGateway : IBotMessenger
     IReadOnlyList<ChannelInfo> GetChannels(ulong guildId);
     IReadOnlyList<RoleInfo> GetRoles(ulong guildId);
 
+    /// <summary>Asks Discord which servers the bot is in, including joins the gateway cache has not shown yet.</summary>
+    Task RefreshGuildsAsync(CancellationToken cancellationToken = default);
+
     /// <summary>Asks Discord now instead of using anything remembered.</summary>
     Task<GuildAccess> GetAccessAsync(ulong guildId, ulong userId, CancellationToken cancellationToken);
 

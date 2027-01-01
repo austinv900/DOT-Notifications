@@ -128,6 +128,7 @@ public sealed class FakeDiscord : IDiscordGateway
     public IReadOnlyList<ChannelInfo> GetChannels(ulong guildId) => guildId == TestApp.GuildId
         ? [new(TestApp.Channel, "roads", true), new(TestApp.Channel2, "passes", true), new(104, "locked", false)] : [new(TestApp.OtherChannel, "other", true)];
     public IReadOnlyList<RoleInfo> GetRoles(ulong guildId) => guildId == TestApp.GuildId ? [new(TestApp.Role, "Drivers", true)] : [];
+    public Task RefreshGuildsAsync(CancellationToken ct) => Task.CompletedTask;
     public Task<GuildAccess> GetAccessAsync(ulong guildId, ulong userId, CancellationToken ct) =>
         Task.FromResult(Managers.Contains((guildId, userId)) ? GuildAccess.Manage : GuildAccess.None);
     public Task SetCommandsAsync(ulong guildId, IReadOnlyList<CommandDefinition> commands, CancellationToken ct)

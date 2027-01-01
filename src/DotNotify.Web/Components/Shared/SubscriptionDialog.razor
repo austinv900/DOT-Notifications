@@ -66,6 +66,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        await Discord.RefreshGuildsAsync();
         _channels = Discord.GetChannels(GuildId);
         _roles = Discord.GetRoles(GuildId);
         await SourceChangedAsync(Existing?.SourceId ?? Plugins.Sources.FirstOrDefault()?.Info.Id ?? "");

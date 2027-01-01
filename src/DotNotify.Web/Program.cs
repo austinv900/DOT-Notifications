@@ -52,9 +52,8 @@ app.Use((http, next) =>
     if (http.Request.Path != "/healthz")
     {
         // Behind a proxy the request looks like plain http on an internal name. The public address is known, so use it for
-        // login redirects instead of trusting headers.
-        http.Request.Scheme = options.PublicUrl.Scheme;
-        http.Request.Host = HostString.FromUriComponent(options.PublicUrl);
+        // login redirects instead of trusting headers. Default ports must stay off the host: Discord rejects :443 / :80.
+        PublicOrigin.Apply(http.Request, options.PublicUrl);
     }
     var h = http.Response.Headers;
     h.ContentSecurityPolicy = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";

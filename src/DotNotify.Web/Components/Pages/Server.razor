@@ -102,6 +102,7 @@ else
     {
         await base.OnInitializedAsync();
         ulong.TryParse(Id, out _guild);
+        await Discord.RefreshGuildsAsync(Gone);
         _name = Discord.Guilds.FirstOrDefault(g => g.Id == _guild)?.Name;
         try { await LoadAsync(); }
         catch (UserErrorException e) { _problem = e.Message; }

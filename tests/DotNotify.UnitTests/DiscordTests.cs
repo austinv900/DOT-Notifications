@@ -4,6 +4,7 @@ using DotNotify.Core.Commands;
 using DotNotify.Sdk;
 using DotNotify.Web;
 using DotNotify.Web.Discord;
+using Microsoft.AspNetCore.Http;
 
 namespace DotNotify.UnitTests;
 
@@ -61,4 +62,23 @@ public class DiscordTests
     [InlineData("/\\evil.example", "/servers")]
     [InlineData(null, "/servers")]
     public void Login_only_returns_to_this_site(string? url, string expected) => Assert.Equal(expected, Auth.Local(url));
+
+    [Theory]
+    [InlineData("https://dot-notifications.vandersluis.club", "dot-notifications.vandersluis.club")]
+    [InlineData("https://dot-notifications.vandersluis.club/", "dot-notifications.vandersluis.club")]
+    [InlineData("https://dot-notifications.vandersluis.club:443", "dot-notifications.vandersluis.club")]
+    [InlineData("http://example.com", "example.com")]
+    [InlineData("http://example.com:80", "example.com")]
+    [InlineData("http://localhost:8080", "localhost:8080")]
+    [InlineData("https://example.com:8443", "example.com:8443")]
+    public void Public_host_omits_the_default_port(string url, string expected) =>
+        Assert.Equal(expected, PublicOrigin.Host(new Uri(url)).Value);
+
+    [Fact]
+    public void FromUriComponent_is_why_the_default_port_leaked_into_redirects()
+    {
+        // HostString.FromUriComponent(Uri) always appends the port, including 443.
+        Assert.Equal("dot-notifications.vandersluis.club:443", HostString.FromUriComponent(new Uri("https://dot-notifications.vandersluis.club")).Value);
+        Assert.Equal("dot-notifications.vandersluis.club", PublicOrigin.Host(new Uri("https://dot-notifications.vandersluis.club")).Value);
+    }
 }
