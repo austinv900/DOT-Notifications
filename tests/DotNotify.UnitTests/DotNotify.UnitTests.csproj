@@ -9,6 +9,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/DotNotify.Core/DotNotify.Core.csproj" />
+    <ProjectReference Include="../../src/DotNotify.Web/DotNotify.Web.csproj" />
     <ProjectReference Include="../../plugins/DotNotify.Plugin.Wsdot/DotNotify.Plugin.Wsdot.csproj" />
   </ItemGroup>
   <ItemGroup>

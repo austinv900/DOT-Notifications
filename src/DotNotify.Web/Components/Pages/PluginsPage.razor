@@ -1,0 +1,188 @@
+@page "/plugins"
+@attribute [Authorize]
+@inherits PageBase
+@inject OwnerService Owner
+@inject RoadPoller Poller
+@inject IDialogService Dialogs
+
+<PageTitle>Plugins</PageTitle>
+@if (!Owner.IsOwner(Me.UserId))
+{
+    <div class="empty"><h1>Only the bot owner can open this page</h1></div>
+}
+else
+{
+    <h1>Plugins</h1>
+    <section>
+        <h2>Data sources</h2>
+        <div class="list">
+            @foreach (var s in _sources)
+            {
+                <div class="item row" @key="s.Id">
+                    <div><h3>@s.Name</h3><p class="meta">@s.Reports reports · Last checked <Ago At="s.LastSuccess" /></p>
+                        @if (s.Error is not null) { <div class="notice warn">@s.Error</div> }</div>
+                    <MudButton Size="Size.Small" Disabled="Busy" OnClick="() => CheckAsync(s.Id)">Check now</MudButton>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section>
+        <h2>Add or update a plugin</h2>
+        @if (!Owner.PluginChangesAllowed)
+        {
+            <div class="notice">Plugin changes are off. To allow them, set <code>PLUGIN_UPLOAD_PASSWORD</code> and restart the bot.</div>
+        }
+        else
+        {
+            <div class="item form">
+                <p>A plugin runs with full access to the bot, including its token and database. Only upload code you trust.</p>
+                <MudTextField T="string" @bind-Value="_password" Immediate="true" InputType="InputType.Password" Label="Plugin password" HelperText="Needed to upload, start, turn off or remove plugins" Variant="Variant.Outlined" autocomplete="new-password" />
+                <label class="btn quiet file @(Busy || string.IsNullOrEmpty(_password) ? "off" : "")">Choose plugin zip<InputFile @key="_attempt" OnChange="UploadAsync" accept=".zip" disabled="@(Busy || string.IsNullOrEmpty(_password))" /></label>
+            </div>
+        }
+    </section>
+
+    <section>
+        <h2>Installed</h2>
+        <div class="list">
+            @foreach (var p in _plugins)
+            {
+                <div class="item" @key="p.Id">
+                    <div class="row">
+                        <div><h3>@p.Name <span class="to">@p.Version</span></h3><p class="meta">@(p.Uploaded ? "Uploaded" : p.Version.Length > 0 ? "Built in" : "Not started yet")@(p.Author.Length > 0 ? $" · {p.Author}" : "")@(p.Description.Length > 0 ? $" · {p.Description}" : "")</p></div>
+                        <span class="pill @(p.State switch { PluginState.Running => "s-open", PluginState.Failed => "s-closed", _ => "s-unknown" })">@(p.State switch { PluginState.Running => "Running", PluginState.Failed => "Failed", _ => "Off" })</span>
+                    </div>
+                    @if (p.Error is not null) { <div class="notice warn">@p.Error</div> }
+                    @if (p.Staged is { } s)
+                    {
+                        <div class="notice">
+                            <b>@s.Name @s.Version is uploaded but not running yet.</b> Uploaded <Ago At="s.UploadedAt" />.
+                            <p class="hash">SHA-256 @s.Sha256</p>
+                        </div>
+                    }
+                    else if (p.Sha256 is { } sha) { <p class="hash">SHA-256 @sha</p> }
+                    @if (p.Commands.Count > 0) { <p class="meta">Commands: @string.Join(", ", p.Commands.Select(c => "/" + c.Name))</p> }
+
+                    @if (_settingsFor == p.Id)
+                    {
+                        <div class="form settings">
+                            @foreach (var x in p.Settings)
+                            {
+                                <MudTextField T="string" Value="@_values.GetValueOrDefault(x.Key)" ValueChanged="@(v => _values[x.Key] = v)" Label="@x.Label" HelperText="@x.Description" Variant="Variant.Outlined"
+                                              InputType="@(x.Secret ? InputType.Password : InputType.Text)" autocomplete="new-password" Placeholder="@(x.Secret && _saved.Contains(x.Key) ? "Saved. Type to replace" : x.Default)" />
+                                @if (x.Secret && _saved.Contains(x.Key)) { <MudButton Size="Size.Small" Disabled="Busy" OnClick="@(() => SaveAsync(p.Id, new() { [x.Key] = "" }))">Remove saved @x.Label</MudButton> }
+                            }
+                            <div class="actions"><MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="Busy" OnClick="() => SaveAsync(p.Id, Entered(p))">Save and restart plugin</MudButton>
+                                <MudButton OnClick="() => _settingsFor = null">Cancel</MudButton></div>
+                        </div>
+                    }
+                    <div class="actions">
+                        @if (p.Settings.Count > 0 && _settingsFor != p.Id) { <MudButton Size="Size.Small" Disabled="Busy" OnClick="() => OpenSettingsAsync(p)">Settings</MudButton> }
+                        @if (Owner.PluginChangesAllowed)
+                        {
+                            <MudButton Size="Size.Small" Disabled="Locked" OnClick="() => StartAsync(p)">@(p.Staged is not null ? $"Start {p.Staged.Version}" : p.State == PluginState.Running ? "Restart" : "Start")</MudButton>
+                            @if (p.State != PluginState.Disabled) { <MudButton Size="Size.Small" Disabled="Locked" OnClick="() => RunAsync(() => Owner.DisableAsync(Me, _password, p.Id, default))">Turn off</MudButton> }
+                            @if (p.Uploaded || p.Staged is not null) { <MudButton Size="Size.Small" Disabled="Locked" Color="Color.Error" OnClick="() => RemoveAsync(p)">Remove</MudButton> }
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section>
+        <h2>Recent changes</h2>
+        <div class="table"><table>
+            <thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead>
+            <tbody>@foreach (var a in _audit) { <tr><td><Ago At="a.At" /></td><td>@a.UserName</td><td>@a.Action</td></tr> }</tbody>
+        </table></div>
+    </section>
+}
+
+@code {
+    string? _password, _settingsFor;
+    Dictionary<string, string?> _values = [];
+    HashSet<string> _saved = [];
+    int _attempt;
+    IReadOnlyList<PluginView> _plugins = [];
+    IReadOnlyList<SourceHealth> _sources = [];
+    IReadOnlyList<AuditEntry> _audit = [];
+    bool Locked => Busy || string.IsNullOrEmpty(_password);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        if (Owner.IsOwner(Me.UserId)) await LoadAsync();
+    }
+
+    async Task LoadAsync()
+    {
+        _plugins = await Owner.ListPluginsAsync(Me, Gone);
+        _sources = await Owner.GetSourcesAsync(Me, Gone);
+        _audit = await Owner.GetAuditAsync(Me, Gone);
+    }
+
+    /// <summary>Once started, a plugin change finishes even if the page is closed.</summary>
+    async Task RunAsync(Func<Task<string>> action)
+    {
+        await TryAsync(async () => Snackbar.Add(await action(), Severity.Success));
+        await TryAsync(LoadAsync);
+    }
+
+    async Task UploadAsync(InputFileChangeEventArgs e)
+    {
+        await RunAsync(() => UploadAsync(e.File));
+        // A new input, because browsers ignore choosing the same file twice, for example after a wrong password.
+        _attempt++;
+    }
+
+    async Task<string> UploadAsync(IBrowserFile upload)
+    {
+        if (upload.Size > PluginPackage.MaxZipBytes) throw new UserErrorException("The zip is larger than 20 MB.");
+        await using var file = upload.OpenReadStream(PluginPackage.MaxZipBytes, Gone);
+        var manifest = await Owner.UploadAsync(Me, _password, file, Gone);
+        return $"{manifest.Name} {manifest.Version} is uploaded. Check its details below, then start it.";
+    }
+
+    Task StartAsync(PluginView p) => RunAsync(() => Owner.EnableAsync(Me, _password, p.Id, default));
+
+    async Task RemoveAsync(PluginView p)
+    {
+        if (await Dialogs.ShowMessageBoxAsync("Remove plugin?", $"The uploaded files of {p.Name} are deleted.", "Remove", cancelText: "Cancel") == true)
+            await RunAsync(() => Owner.RemoveAsync(Me, _password, p.Id, default));
+    }
+
+    async Task CheckAsync(string id)
+    {
+        await TryAsync(async () =>
+        {
+            var (text, severity) = await Poller.PollAsync(id, Gone) switch
+            {
+                PollOutcome.Updated => ("Checked.", Severity.Success),
+                PollOutcome.TooSoon => ("Already checked less than a minute ago.", Severity.Info),
+                _ => ("The check failed.", Severity.Error),
+            };
+            Snackbar.Add(text, severity);
+            await LoadAsync();
+        });
+    }
+
+    async Task OpenSettingsAsync(PluginView p)
+    {
+        var current = await Owner.GetSettingsAsync(Me, p.Id, Gone);
+        _saved = [.. current.Keys];
+        _values = current.Where(v => v.Value is not null).ToDictionary(v => v.Key, v => v.Value);
+        _settingsFor = p.Id;
+    }
+
+    async Task SaveAsync(string id, Dictionary<string, string?> values)
+    {
+        _settingsFor = null;
+        await RunAsync(() => Owner.SaveSettingsAsync(Me, id, values, default));
+    }
+
+    /// <summary>An empty text box clears a value. An empty secret box keeps the saved one; it has its own remove button.</summary>
+    Dictionary<string, string?> Entered(PluginView p) => p.Settings.Where(x => !x.Secret || !string.IsNullOrEmpty(_values.GetValueOrDefault(x.Key)))
+        .ToDictionary(x => x.Key, x => (string?)(_values.GetValueOrDefault(x.Key)?.Trim() ?? ""));
+}

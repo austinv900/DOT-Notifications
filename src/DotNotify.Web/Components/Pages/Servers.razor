@@ -1,0 +1,76 @@
+@page "/servers"
+@attribute [Authorize]
+@inherits PageBase
+@inject IDbContextFactory<AppDb> Dbs
+@inject IDiscordGateway Discord
+@inject AppOptions Options
+
+<PageTitle>My servers</PageTitle>
+<div class="head">
+    <div><h1>My servers</h1><p class="sub">Servers where you have the Manage Server permission.</p></div>
+    <a class="btn quiet" href="/login?returnUrl=/servers" data-enhance-nav="false">Refresh list</a>
+</div>
+@if (_guilds is null)
+{
+    <p class="sub">Loading…</p>
+}
+else if (_guilds.Count == 0)
+{
+    <div class="empty"><h2>No servers found</h2><p>You need the Manage Server permission in a Discord server. If you just got it, refresh the list.</p></div>
+}
+else
+{
+    <div class="list">
+        @foreach (var (g, joined) in _guilds)
+        {
+            <div class="item row">
+                <div class="server"><span class="avatar" aria-hidden="true">@Initials(g.Name)</span><div><h3>@g.Name</h3><p class="meta">@(joined ? "The bot is in this server" : "The bot isn't in this server yet")</p></div></div>
+                @if (joined)
+                {
+                    <a class="btn" href="/servers/@g.GuildId">Manage</a>
+                }
+                else
+                {
+                    <a class="btn quiet" href="@Invite(g.GuildId)" target="_blank" rel="noopener">Add bot</a>
+                }
+            </div>
+        }
+    </div>
+}
+
+@code {
+    List<(UserGuild Guild, bool Joined)>? _guilds;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await base.OnInitializedAsync();
+        Discord.GuildsChanged += OnGuildsChanged;
+        await LoadAsync();
+    }
+
+    async Task LoadAsync()
+    {
+        await using var db = await Dbs.CreateDbContextAsync(Gone);
+        var mine = await db.UserGuilds.AsNoTracking().Where(g => g.UserId == Me.UserId).ToListAsync(Gone);
+        var joined = Discord.Guilds.Select(g => g.Id).ToHashSet();
+        _guilds = [.. mine.Select(g => (g, joined.Contains(g.GuildId))).OrderByDescending(g => g.Item2).ThenBy(g => g.g.Name, StringComparer.OrdinalIgnoreCase)];
+    }
+
+    // After "Add bot" in another tab, the server moves up by itself.
+    async Task OnGuildsChanged()
+    {
+        try { await InvokeAsync(async () => { await LoadAsync(); StateHasChanged(); }); }
+        catch (Exception e) when (e is OperationCanceledException or ObjectDisposedException) { }
+    }
+
+    public override void Dispose()
+    {
+        Discord.GuildsChanged -= OnGuildsChanged;
+        base.Dispose();
+    }
+
+    // View Channels, Send Messages, Embed Links, Read Message History
+    string Invite(ulong guild) => $"https://discord.com/oauth2/authorize?client_id={Options.DiscordClientId}&scope=bot%20applications.commands&permissions=84992&guild_id={guild}&disable_guild_select=true";
+
+    static string Initials(string name) => string.Concat(name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(w => char.ToUpperInvariant(w[0])));
+}
