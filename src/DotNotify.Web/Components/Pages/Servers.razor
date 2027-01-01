@@ -45,6 +45,12 @@ else
     {
         await base.OnInitializedAsync();
         Discord.GuildsChanged += OnGuildsChanged;
+        await RefreshAndLoadAsync();
+    }
+
+    async Task RefreshAndLoadAsync()
+    {
+        await Discord.RefreshGuildsAsync(Gone);
         await LoadAsync();
     }
 
@@ -59,7 +65,7 @@ else
     // After "Add bot" in another tab, the server moves up by itself.
     async Task OnGuildsChanged()
     {
-        try { await InvokeAsync(async () => { await LoadAsync(); StateHasChanged(); }); }
+        try { await InvokeAsync(async () => { await RefreshAndLoadAsync(); StateHasChanged(); }); }
         catch (Exception e) when (e is OperationCanceledException or ObjectDisposedException) { }
     }
 

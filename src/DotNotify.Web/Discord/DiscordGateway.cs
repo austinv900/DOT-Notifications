@@ -2,11 +2,14 @@ using System.Collections.Concurrent;
 using System.Text.Json;
 using Discord;
 using Discord.Net;
+using Discord.Rest;
 using Discord.WebSocket;
 using DotNotify.Core.Commands;
 using DotNotify.Core.Discord;
 using DotNotify.Core.Roads;
 using DotNotify.Sdk;
+using ChannelInfo = DotNotify.Core.Discord.ChannelInfo;
+using GuildInfo = DotNotify.Core.Discord.GuildInfo;
 
 namespace DotNotify.Web.Discord;
 
@@ -19,6 +22,10 @@ public sealed class DiscordGateway : IDiscordGateway, IHostedService, IAsyncDisp
         LogLevel = LogSeverity.Info,
     });
     readonly ConcurrentDictionary<ulong, string> _commands = new();
+    readonly ConcurrentDictionary<ulong, string> _knownGuilds = new();
+    readonly ConcurrentDictionary<ulong, IReadOnlyList<ChannelInfo>> _restChannels = new();
+    readonly ConcurrentDictionary<ulong, IReadOnlyList<RoleInfo>> _restRoles = new();
+    readonly SemaphoreSlim _guildRefresh = new(1);
     readonly CancellationTokenSource _stop = new();
     readonly Core.AppOptions _options;
     readonly Lazy<CommandRouter> _router;
@@ -45,13 +52,24 @@ public sealed class DiscordGateway : IDiscordGateway, IHostedService, IAsyncDisp
         _client.Ready += () =>
         {
             _ready = true;
-            _log.LogInformation("Connected to Discord as {Bot} in {Count} servers", _client.CurrentUser.Username, _client.Guilds.Count);
+            RememberSocketGuilds();
+            _log.LogInformation("Connected to Discord as {Bot} in {Count} servers", _client.CurrentUser.Username, Guilds.Count);
             return RaiseGuildsChanged();
         };
-        _client.JoinedGuild += _ => RaiseGuildsChanged();
+        // GUILD_CREATE after READY is GuildAvailable, not JoinedGuild. The servers page has to hear about both.
+        _client.GuildAvailable += g =>
+        {
+            Remember(g.Id, g.Name);
+            return RaiseGuildsChanged();
+        };
+        _client.JoinedGuild += g =>
+        {
+            Remember(g.Id, g.Name);
+            return RaiseGuildsChanged();
+        };
         _client.LeftGuild += g =>
         {
-            _commands.TryRemove(g.Id, out var _);
+            Forget(g.Id);
             return RaiseGuildsChanged();
         };
         _client.SlashCommandExecuted += c => InBackground(() => RunCommandAsync(c));
@@ -61,28 +79,72 @@ public sealed class DiscordGateway : IDiscordGateway, IHostedService, IAsyncDisp
     public event Func<Task>? GuildsChanged;
     public bool Ready => _ready && _client.ConnectionState == ConnectionState.Connected;
 
-    public IReadOnlyList<GuildInfo> Guilds => [.. _client.Guilds.Select(g => new GuildInfo(g.Id, g.Name ?? "Server"))];
+    public IReadOnlyList<GuildInfo> Guilds => [.. _knownGuilds.Select(g => new GuildInfo(g.Key, g.Value))];
 
-    public IReadOnlyList<ChannelInfo> GetChannels(ulong guildId) => _client.GetGuild(guildId) is not { } g ? [] :
-    [
-        .. g.TextChannels.Where(c => c.GetChannelType() is ChannelType.Text or ChannelType.News).OrderBy(c => c.Category?.Position ?? -1).ThenBy(c => c.Position).Select(c =>
+    public IReadOnlyList<ChannelInfo> GetChannels(ulong guildId)
+    {
+        if (SocketGuild(guildId) is { } g)
+            return
+            [
+                .. g.TextChannels.Where(c => c.GetChannelType() is ChannelType.Text or ChannelType.News).OrderBy(c => c.Category?.Position ?? -1).ThenBy(c => c.Position).Select(c =>
+                {
+                    var p = g.CurrentUser?.GetPermissions(c);
+                    return new ChannelInfo(c.Id, c.Name, p is { ViewChannel: true, SendMessages: true, EmbedLinks: true });
+                }),
+            ];
+        return _restChannels.GetValueOrDefault(guildId) ?? [];
+    }
+
+    public IReadOnlyList<RoleInfo> GetRoles(ulong guildId)
+    {
+        if (SocketGuild(guildId) is { } g)
+            return [.. g.Roles.Where(r => !r.IsEveryone && !r.IsManaged).OrderByDescending(r => r.Position).Select(r => new RoleInfo(r.Id, r.Name, r.IsMentionable))];
+        return _restRoles.GetValueOrDefault(guildId) ?? [];
+    }
+
+    public async Task RefreshGuildsAsync(CancellationToken ct)
+    {
+        await _guildRefresh.WaitAsync(ct);
+        try
         {
-            var p = g.CurrentUser?.GetPermissions(c);
-            return new ChannelInfo(c.Id, c.Name, p is { ViewChannel: true, SendMessages: true, EmbedLinks: true });
-        }),
-    ];
-
-    public IReadOnlyList<RoleInfo> GetRoles(ulong guildId) => _client.GetGuild(guildId) is not { } g ? [] :
-        [.. g.Roles.Where(r => !r.IsEveryone && !r.IsManaged).OrderByDescending(r => r.Position).Select(r => new RoleInfo(r.Id, r.Name, r.IsMentionable))];
+            var rest = await FetchRestGuildsAsync(ct);
+            if (rest is not null)
+            {
+                foreach (var g in rest) Remember(g.Id, g.Name);
+                foreach (var id in _knownGuilds.Keys.ToArray())
+                    if (rest.All(g => g.Id != id) && _client.GetGuild(id) is null) Forget(id);
+            }
+            RememberSocketGuilds();
+            foreach (var id in _knownGuilds.Keys.ToArray())
+                if (SocketGuild(id) is null) await CacheRestGuildAsync(id, ct);
+        }
+        finally { _guildRefresh.Release(); }
+    }
 
     public async Task<GuildAccess> GetAccessAsync(ulong guildId, ulong userId, CancellationToken ct)
     {
-        if (_client.GetGuild(guildId) is not { } guild) return GuildAccess.None;
-        if (guild.OwnerId == userId) return GuildAccess.Manage;
+        var options = new RequestOptions { CancelToken = ct };
+        ulong ownerId;
+        IEnumerable<IRole> guildRoles;
+        if (SocketGuild(guildId) is { } guild)
+        {
+            ownerId = guild.OwnerId;
+            guildRoles = guild.Roles;
+        }
+        else
+        {
+            RestGuild? rest;
+            try { rest = await _client.Rest.GetGuildAsync(guildId, options); }
+            catch (HttpException e) when (e.HttpCode == System.Net.HttpStatusCode.NotFound) { return GuildAccess.None; }
+            if (rest is null) return GuildAccess.None;
+            ownerId = rest.OwnerId;
+            guildRoles = rest.Roles;
+        }
+        if (ownerId == userId) return GuildAccess.Manage;
         // Members aren't cached without the privileged intent, so this always asks Discord.
-        if (await _client.Rest.GetGuildUserAsync(guildId, userId, new RequestOptions { CancelToken = ct }) is not { } member) return GuildAccess.None;
+        if (await _client.Rest.GetGuildUserAsync(guildId, userId, options) is not { } member) return GuildAccess.None;
         var roles = member.RoleIds.ToHashSet();
-        var can = guild.Roles.Where(r => r.IsEveryone || roles.Contains(r.Id)).Any(r => r.Permissions.Administrator || r.Permissions.ManageGuild);
+        var can = guildRoles.Where(r => r.Id == guildId || roles.Contains(r.Id)).Any(r => r.Permissions.Administrator || r.Permissions.ManageGuild);
         return can ? GuildAccess.Manage : GuildAccess.Member;
     }
 
@@ -126,10 +188,15 @@ public sealed class DiscordGateway : IDiscordGateway, IHostedService, IAsyncDisp
 
     public async Task SetCommandsAsync(ulong guildId, IReadOnlyList<CommandDefinition> commands, CancellationToken ct)
     {
-        if (_client.GetGuild(guildId) is not { } guild) return;
         var fingerprint = JsonSerializer.Serialize(commands);
         if (_commands.TryGetValue(guildId, out var last) && last == fingerprint) return;
-        await guild.BulkOverwriteApplicationCommandAsync([.. commands.Select(Build)], new RequestOptions { CancelToken = ct });
+        var built = commands.Select(Build).ToArray();
+        var options = new RequestOptions { CancelToken = ct };
+        if (_client.GetGuild(guildId) is { } guild)
+            await guild.BulkOverwriteApplicationCommandAsync(built, options);
+        else if (await _client.Rest.GetGuildAsync(guildId, options) is { } rest)
+            await rest.BulkOverwriteApplicationCommandsAsync(built, options);
+        else return;
         _commands[guildId] = fingerprint;
     }
 
@@ -207,7 +274,73 @@ public sealed class DiscordGateway : IDiscordGateway, IHostedService, IAsyncDisp
         return Task.CompletedTask;
     }
 
-    Task RaiseGuildsChanged() => InBackground(() => GuildsChanged?.Invoke() ?? Task.CompletedTask);
+    Task RaiseGuildsChanged() => InBackground(async () =>
+    {
+        try { await RefreshGuildsAsync(_stop.Token); }
+        catch (OperationCanceledException) { }
+        await (GuildsChanged?.Invoke() ?? Task.CompletedTask);
+    });
+
+    void Remember(ulong id, string? name) => _knownGuilds[id] = string.IsNullOrWhiteSpace(name) ? "Server" : name;
+
+    void RememberSocketGuilds()
+    {
+        foreach (var g in _client.Guilds) Remember(g.Id, g.Name);
+    }
+
+    void Forget(ulong id)
+    {
+        _knownGuilds.TryRemove(id, out _);
+        _restChannels.TryRemove(id, out _);
+        _restRoles.TryRemove(id, out _);
+        _commands.TryRemove(id, out _);
+    }
+
+    /// <summary>A connected socket guild has channels and roles. Unavailable guilds stay in the cache with neither.</summary>
+    SocketGuild? SocketGuild(ulong guildId) => _client.GetGuild(guildId) is { IsConnected: true } g ? g : null;
+
+    async Task<List<GuildInfo>?> FetchRestGuildsAsync(CancellationToken ct)
+    {
+        try
+        {
+            var guilds = new List<GuildInfo>();
+            await foreach (var page in _client.Rest.GetGuildSummariesAsync(new RequestOptions { CancelToken = ct }))
+                foreach (var g in page) guilds.Add(new GuildInfo(g.Id, g.Name ?? "Server"));
+            return guilds;
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            _log.LogWarning(e, "Couldn't list the servers the bot is in");
+            return null;
+        }
+    }
+
+    async Task CacheRestGuildAsync(ulong guildId, CancellationToken ct)
+    {
+        var options = new RequestOptions { CancelToken = ct };
+        try
+        {
+            if (await _client.Rest.GetGuildAsync(guildId, options) is not { } guild) return;
+            Remember(guild.Id, guild.Name);
+            var me = await guild.GetCurrentUserAsync(options);
+            var channels = await guild.GetTextChannelsAsync(options);
+            _restChannels[guildId] =
+            [
+                .. channels.Where(c => c.GetChannelType() is ChannelType.Text or ChannelType.News)
+                    .OrderBy(c => c.CategoryId is null ? -1 : 0).ThenBy(c => c.Position)
+                    .Select(c =>
+                    {
+                        var p = me?.GetPermissions(c);
+                        return new ChannelInfo(c.Id, c.Name, p is { ViewChannel: true, SendMessages: true, EmbedLinks: true });
+                    }),
+            ];
+            _restRoles[guildId] = [.. guild.Roles.Where(r => !r.IsEveryone && !r.IsManaged).OrderByDescending(r => r.Position).Select(r => new RoleInfo(r.Id, r.Name, r.IsMentionable))];
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            _log.LogWarning(e, "Couldn't load channels for server {Guild}", guildId);
+        }
+    }
 
     static AllowedMentions Mentions(BotMessage m) => m.PingRoleId is { } role ? new AllowedMentions(AllowedMentionTypes.None) { RoleIds = [role] } : AllowedMentions.None;
 
@@ -245,6 +378,8 @@ public sealed class DiscordGateway : IDiscordGateway, IHostedService, IAsyncDisp
         try
         {
             await _client.LoginAsync(TokenType.Bot, _options.DiscordToken);
+            // REST can list the bot's servers before the gateway cache is filled.
+            await RefreshGuildsAsync(ct);
             await _client.StartAsync();
         }
         catch (Exception e)

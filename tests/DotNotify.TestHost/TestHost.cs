@@ -69,6 +69,7 @@ namespace DotNotify.TestHost
         public IReadOnlyList<GuildInfo> Guilds { get; } = [new(100, "Cascade Overlanders"), new(200, "Other Server")];
         public IReadOnlyList<ChannelInfo> GetChannels(ulong guildId) => [new(guildId + 1, "pass-reports", true), new(guildId + 2, "general", true), new(guildId + 3, "staff", false)];
         public IReadOnlyList<RoleInfo> GetRoles(ulong guildId) => [new(guildId + 50, "Drivers", true), new(guildId + 51, "Mods", false)];
+        public Task RefreshGuildsAsync(CancellationToken ct) => Task.CompletedTask;
         public Task<GuildAccess> GetAccessAsync(ulong guildId, ulong userId, CancellationToken ct) =>
             Task.FromResult(Managed(userId).Any(g => g.Id == guildId) ? GuildAccess.Manage : GuildAccess.None);
         public Task SetCommandsAsync(ulong guildId, IReadOnlyList<CommandDefinition> commands, CancellationToken ct) => Task.CompletedTask;
