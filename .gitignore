@@ -1,0 +1,12 @@
+bin/
+obj/
+TestResults/
+.env
+.env.*
+!.env.example
+/data/
+*.user
+.vs/
+.idea/
+# Packaged plugins are build output
+/artifacts/
