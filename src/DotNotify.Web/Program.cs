@@ -1,3 +1,4 @@
+using System.Globalization;
 using DotNotify.Core;
 using DotNotify.Core.Data;
 using DotNotify.Core.Discord;
@@ -18,6 +19,14 @@ if (args is ["--healthcheck"])
         return (await http.GetAsync($"http://127.0.0.1:{port}/healthz")).IsSuccessStatusCode ? 0 : 1;
     }
     catch (Exception) { return 1; }
+}
+
+// Discord.Net builds CultureInfo from each guild locale (en-US and others). Invariant mode cannot do that.
+try { _ = CultureInfo.GetCultureInfo("en-US"); }
+catch (CultureNotFoundException e)
+{
+    Console.Error.WriteLine("This runtime cannot load culture data, so Discord guilds cannot be read. Install ICU and leave globalization invariant mode off. (" + e.Message + ")");
+    return 1;
 }
 
 var builder = WebApplication.CreateBuilder(args);
