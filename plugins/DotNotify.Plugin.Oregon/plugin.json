@@ -1,0 +1,9 @@
+{
+  "id": "oregon",
+  "name": "Oregon (ODOT)",
+  "version": "1.0.0",
+  "description": "Mountain passes, road and weather conditions, chain requirements, incidents, closures and construction from TripCheck.",
+  "author": "DOT Notifications",
+  "assembly": "DotNotify.Plugin.Oregon.dll",
+  "sdk": "1.0"
+}

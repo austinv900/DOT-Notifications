@@ -1,0 +1,9 @@
+{
+  "id": "idaho",
+  "name": "Idaho (ITD)",
+  "version": "1.0.0",
+  "description": "Mountain passes, road conditions, closures, incidents and construction from Idaho 511.",
+  "author": "DOT Notifications",
+  "assembly": "DotNotify.Plugin.Idaho.dll",
+  "sdk": "1.0"
+}

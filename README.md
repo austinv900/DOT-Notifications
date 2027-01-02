@@ -2,7 +2,7 @@
 
 A Discord bot and web dashboard that posts mountain pass and road updates from state departments of transportation. New states, commands and features are added as C# plugins.
 
-Washington (WSDOT) is included: 16 mountain passes and the state's road alerts, with no key needed.
+Washington (WSDOT), Idaho (ITD) and Oregon (ODOT) are included. Each plugin reports mountain passes and road alerts. WSDOT and the public Idaho and Oregon feeds need no key.
 
 - **In Discord:** each change is posted as a new message, and the previous message about that pass is marked as superseded with a link to the new one. A role can be pinged.
 - **On the dashboard:** sign in with Discord, add the bot to your servers, choose what is posted where, and turn commands or plugins on and off per server.
@@ -61,6 +61,20 @@ Back up the MySQL volume and the `data` volume together. `data` holds uploaded p
 - A pass is shown as **Unknown** when WSDOT's text can't be read as a status or gives no restrictions. It is never assumed to be open.
 - An alert counts as **Closed** only when WSDOT flags the road as closed. Headlines also say "closed" about ramps, overpasses and future work.
 
+## Idaho details
+
+- Passes, winter road conditions, weather-station temperatures, closures, incidents and construction come from Idaho 511. The public lists at [511.idaho.gov](https://511.idaho.gov) need no key.
+- A free [developer key](https://511.idaho.gov/developers/doc) can be entered under **Plugins → Idaho (ITD) → Settings**. With a key, the documented API is used. If the key is refused, the log says so and the public lists are used. The rest of the bot keeps running.
+- Lookout Pass, Fourth of July Pass, Lolo Pass and the other Idaho 511 passes can be chosen separately in `/notify add` and on the dashboard.
+- A pass is **Unknown** when Idaho 511 has no current report. Dry is the only reading treated as open.
+
+## Oregon details
+
+- Passes, road and weather reports, chain requirements, incidents, closures and construction come from TripCheck. The public map feeds at [tripcheck.com](https://www.tripcheck.com) need no key.
+- A free [TripCheck subscription key](https://apiportal.odot.state.or.us) can be entered under **Plugins → Oregon (ODOT) → Settings**. The key is sent as `Ocp-Apim-Subscription-Key`. If the key is refused, the log says so and the public feeds are used. The rest of the bot keeps running.
+- Santiam Pass, Government Camp/Mt Hood, Siskiyou Summit, Willamette Pass, Cabbage Hill/I-84 Blue Mountains, Diamond Lake and Sexton Pass can be chosen separately in `/notify add` and on the dashboard.
+- A pass is **Unknown** when TripCheck has no current report. Carry-chains is traction advised. Any "chains required" wording is chains required.
+
 ## Plugins
 
 See [Writing plugins](docs/writing-plugins.md). A plugin runs with full access to the bot, including its token and database. Only install code you trust.
@@ -71,7 +85,7 @@ There is nothing to install besides Docker:
 
 ```bash
 docker compose -f docker-compose.test.yml run --build --rm tests   # unit tests, and integration tests on MySQL
-tests/browser/run.sh shots                                         # dashboard in a real browser, with a fake Discord and live WSDOT data
+tests/browser/run.sh shots                                         # dashboard in a real browser, with a fake Discord and live DOT data
 docker compose -f docker-compose.test.yml down
 ```
 

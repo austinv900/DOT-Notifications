@@ -1,5 +1,5 @@
 #!/bin/bash
-# Drives the real app image in a browser, with a fake Discord, a throwaway MySQL and live WSDOT data.
+# Drives the real app image in a browser, with a fake Discord, a throwaway MySQL and live DOT data.
 # Usage: tests/browser/run.sh [folder for screenshots]
 set -euo pipefail
 cd "$(dirname "$0")/../.."

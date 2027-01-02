@@ -1,0 +1,310 @@
+{
+  "item1": {
+    "url": "/Generated/Content/Images/511/map_mountainPassesMarker.svg",
+    "size": [
+      29,
+      35
+    ],
+    "origin": [
+      0,
+      0
+    ],
+    "anchor": [
+      14,
+      34
+    ],
+    "zindex": 0,
+    "preventClustering": false,
+    "isClickable": true
+  },
+  "item2": [
+    {
+      "itemId": "101",
+      "location": [
+        47.619315,
+        -116.520554
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "102",
+      "location": [
+        45.844929,
+        -116.237867
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "103",
+      "location": [
+        42.331681,
+        -111.1389454
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "104",
+      "location": [
+        42.53028,
+        -111.4066152
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "105",
+      "location": [
+        46.463402,
+        -117.019624
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "106",
+      "location": [
+        42.6296,
+        -111.9177233
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "107",
+      "location": [
+        44.026078,
+        -115.622776
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "108",
+      "location": [
+        46.63496,
+        -114.57963
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "109",
+      "location": [
+        47.46116,
+        -115.69425
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "110",
+      "location": [
+        45.6888,
+        -113.9476
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "111",
+      "location": [
+        42.342317,
+        -112.226516
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "112",
+      "location": [
+        44.444948,
+        -116.799153
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "113",
+      "location": [
+        44.5325,
+        -112.2699698
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "114",
+      "location": [
+        42.0193,
+        -114.67348
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "115",
+      "location": [
+        42.207759,
+        -113.045856
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "116",
+      "location": [
+        44.230596,
+        -113.974804
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "117",
+      "location": [
+        43.30245,
+        -115.310751
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "118",
+      "location": [
+        44.672667,
+        -111.281222
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "119",
+      "location": [
+        44.306331,
+        -115.232198
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "120",
+      "location": [
+        44.81414,
+        -113.272107
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "121",
+      "location": [
+        44.723606,
+        -116.851196
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "122",
+      "location": [
+        42.360822,
+        -111.4973943
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "123",
+      "location": [
+        43.869969,
+        -114.712564
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "124",
+      "location": [
+        44.456509,
+        -113.235397
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "125",
+      "location": [
+        43.570962,
+        -116.029319
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "126",
+      "location": [
+        42.167841,
+        -112.655
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "127",
+      "location": [
+        43.83625,
+        -116.2451
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "128",
+      "location": [
+        43.932335,
+        -115.667623
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "129",
+      "location": [
+        43.571597,
+        -111.216172
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "130",
+      "location": [
+        44.709255,
+        -111.467677
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "131",
+      "location": [
+        43.49734,
+        -110.95492
+      ],
+      "icon": {},
+      "title": ""
+    },
+    {
+      "itemId": "132",
+      "location": [
+        42.210775,
+        -111.1094599
+      ],
+      "icon": {},
+      "title": ""
+    }
+  ]
+}

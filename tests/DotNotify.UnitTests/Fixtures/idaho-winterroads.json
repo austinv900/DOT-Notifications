@@ -1,0 +1,1065 @@
+{
+  "recordsTotal": 79,
+  "data": [
+    {
+      "id": 303976,
+      "area": "Local",
+      "roadway": "TEST ",
+      "description": "TEST ",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "11/26/26, 2:48 PM",
+      "stale": true
+    },
+    {
+      "id": 306458,
+      "area": "Local",
+      "roadway": "CO-17",
+      "description": "Alder Creek Rd/Lowman from MP 12 to MP 34",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "12/1/26, 3:00 PM",
+      "stale": true
+    },
+    {
+      "id": 306463,
+      "area": "Local",
+      "roadway": "CO-17",
+      "description": "Banks/Alder Creek Rd. from MP 0 to MP 12",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "12/1/26, 3:01 PM",
+      "stale": true
+    },
+    {
+      "id": 325202,
+      "area": "District 3 Foreman 310",
+      "roadway": "SH-55",
+      "description": "Jct SH-44/Spring Valley from MP 44 to MP 54",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325203,
+      "area": "District 3 Foreman 310",
+      "roadway": "SH-55",
+      "description": "Spring Valley/Horseshoe Bend from MP 54 to MP 65",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325204,
+      "area": "District 3 Foreman 310",
+      "roadway": "SH-52",
+      "description": "Emmett/Horseshoe Bend from MP 30 to MP 54",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325205,
+      "area": "District 3 Foreman 310",
+      "roadway": "SH-69",
+      "description": "Kuna/Meridian from MP 1 to MP 9",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325206,
+      "area": "District 3 Foreman 310",
+      "roadway": "SH-16",
+      "description": "Jct US-20/Emmett from MP 98 to MP 114",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325207,
+      "area": "District 3 Foreman 310",
+      "roadway": "SH-44",
+      "description": "I-84 IC/Glenwood from MP 0 to MP 22",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325208,
+      "area": "District 3 Foreman 310",
+      "roadway": "US-20",
+      "description": "Jct I-84/Garden City from MP 25 to MP 48",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway"
+      ],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325209,
+      "area": "District 3 Foreman 310",
+      "roadway": "SH-55",
+      "description": "Jct I-84/Jct SH-44 (Eagle Road) from MP 36 to MP 43",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325211,
+      "area": "District 3 Foreman 321",
+      "roadway": "SH-71",
+      "description": "Oregon Line/Cambridge from MP 0 to MP 29",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325212,
+      "area": "District 3 Foreman 321",
+      "roadway": "US-95",
+      "description": "Cambridge/Council from MP 113 to MP 141",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 6:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325238,
+      "area": "District 3 Foreman 3901",
+      "roadway": "SH-21",
+      "description": "Grandjean Road/Banner Summit from MP 94 to MP 105",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Fallen Tree",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 6:38 AM",
+      "stale": false
+    },
+    {
+      "id": 325247,
+      "area": "District 4 Foreman 430",
+      "roadway": "I-84",
+      "description": "Ridgeway Road/Heyburn from MP 194 to MP 211",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:53 AM",
+      "stale": false
+    },
+    {
+      "id": 325248,
+      "area": "District 4 Foreman 430",
+      "roadway": "I-84",
+      "description": "Heyburn/Jct I-84 & I-86 from MP 211 to MP 222",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:53 AM",
+      "stale": false
+    },
+    {
+      "id": 325249,
+      "area": "District 4 Foreman 430",
+      "roadway": "I-86",
+      "description": "Jct I-84 & I-86/ Raft River from MP 0 to MP 15",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:53 AM",
+      "stale": false
+    },
+    {
+      "id": 325250,
+      "area": "District 4 Foreman 430",
+      "roadway": "SH-24",
+      "description": "Rupert/Lincoln Co Line from MP 0 to MP 33",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:53 AM",
+      "stale": false
+    },
+    {
+      "id": 325251,
+      "area": "District 4 Foreman 430",
+      "roadway": "SH-25",
+      "description": "Jct I-84/Declo IC from MP 38 to MP 58",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:53 AM",
+      "stale": false
+    },
+    {
+      "id": 325252,
+      "area": "District 4 Foreman 430",
+      "roadway": "US-30",
+      "description": "Murtaugh/Burley from MP 237 to MP 258",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:53 AM",
+      "stale": false
+    },
+    {
+      "id": 325253,
+      "area": "District 4 Foreman 430",
+      "roadway": "SH-27",
+      "description": "Oakley/Paul from MP 0 to MP 27",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:53 AM",
+      "stale": false
+    },
+    {
+      "id": 325337,
+      "area": "District 6 Foreman 630",
+      "roadway": "US-26",
+      "description": "Swan Valley/Wyoming Line from MP 377 to MP 403",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 7:23 AM",
+      "stale": false
+    },
+    {
+      "id": 325342,
+      "area": "District 6 Foreman 680",
+      "roadway": "I-15",
+      "description": "Roberts/Dubois from MP 134 to MP 167",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Cloudy",
+        "Patchy Fog"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 7:23 AM",
+      "stale": false
+    },
+    {
+      "id": 325344,
+      "area": "District 6 Foreman 680",
+      "roadway": "SH-22",
+      "description": "Jct SH-33/Dubois from MP 24 to MP 69",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Cloudy",
+        "Patchy Fog"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 7:23 AM",
+      "stale": false
+    },
+    {
+      "id": 325348,
+      "area": "District 1 Foreman 140",
+      "roadway": "I-90",
+      "description": "Wallace/Montana Line (Lookout Pass) from MP 62 to MP 74",
+      "primaryCondition": "Icy Patches",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 7:36 AM",
+      "stale": false
+    },
+    {
+      "id": 325387,
+      "area": "District 1 Foreman 150",
+      "roadway": "SH-3",
+      "description": "Santa Jct/Harrison Jct from MP 70 to MP 96",
+      "primaryCondition": "Ice ",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:12 AM",
+      "stale": false
+    },
+    {
+      "id": 325388,
+      "area": "District 1 Foreman 150",
+      "roadway": "SH-5",
+      "description": "Plummer/St Maries from MP 0 to MP 19",
+      "primaryCondition": "Ice ",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:12 AM",
+      "stale": false
+    },
+    {
+      "id": 325395,
+      "area": "District 6 Foreman 660",
+      "roadway": "US-93",
+      "description": "Cow Creek Bridge/Salmon from MP 269 to MP 304",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 8:20 AM",
+      "stale": false
+    },
+    {
+      "id": 325399,
+      "area": "District 2 Foreman 220",
+      "roadway": "US-95",
+      "description": "Sweetwater/Lewiston from MP 297 to MP 312",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325400,
+      "area": "District 2 Foreman 220",
+      "roadway": "US-95",
+      "description": "Lewiston/Genesee from MP 312 to MP 330",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325401,
+      "area": "District 2 Foreman 220",
+      "roadway": "US-12",
+      "description": "Lewiston/Jct SH-3 from MP 0 to MP 15",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325402,
+      "area": "District 2 Foreman 220",
+      "roadway": "SH-3",
+      "description": "Jct US-12/Kendrick from MP 0 to MP 12",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325403,
+      "area": "District 2 Foreman 220",
+      "roadway": "SH-3",
+      "description": "Kendrick/Deary from MP 12 to MP 29",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325404,
+      "area": "District 2 Foreman 220",
+      "roadway": "SH-3",
+      "description": "Bovill/Latah Co Line from MP 39 to MP 48",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325405,
+      "area": "District 2 Foreman 220",
+      "roadway": "SH-8",
+      "description": "Deary/Bovill from MP 26 to MP 36",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325406,
+      "area": "District 2 Foreman 220",
+      "roadway": "SH-8",
+      "description": "Bovill/Elk River from MP 36 to MP 54",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325407,
+      "area": "District 2 Foreman 220",
+      "roadway": "SH-99",
+      "description": "Kendrick/Troy from MP 0 to MP 12",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:22 AM",
+      "stale": false
+    },
+    {
+      "id": 325415,
+      "area": "District 2 Foreman 280",
+      "roadway": "US-12",
+      "description": "Bald Mountain/Montana Line (Lolo Pass) from MP 128 to MP 174",
+      "primaryCondition": "Slush",
+      "weatherConditions": [
+        "Clear"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325416,
+      "area": "District 2 Foreman 290",
+      "roadway": "US-95",
+      "description": "Pinehurst/White Bird from MP 182 to MP 223",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325417,
+      "area": "District 2 Foreman 290",
+      "roadway": "US-95",
+      "description": "White Bird/White Bird Hill from MP 223 to MP 234",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325418,
+      "area": "District 2 Foreman 290",
+      "roadway": "US-95",
+      "description": "White Bird Hill/Cottonwood from MP 234 to MP 251",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325419,
+      "area": "District 2 Foreman 290",
+      "roadway": "SH-13",
+      "description": "Grangeville/Harpster from MP 0 to MP 11",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325420,
+      "area": "District 2 Foreman 290",
+      "roadway": "SH-14",
+      "description": "Jct SH-13/Elk City from MP 0 to MP 49",
+      "primaryCondition": "No Report",
+      "weatherConditions": [],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 8:26 AM",
+      "stale": false
+    },
+    {
+      "id": 325544,
+      "area": "District 3 Foreman 3509",
+      "roadway": "SH-51",
+      "description": "Nevada Line/MP 39 from MP 0 to MP 39",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow",
+        "Gusty Winds"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Drifting Snow"
+      ],
+      "lastUpdated": "1/1/27, 1:34 PM",
+      "stale": false
+    },
+    {
+      "id": 325545,
+      "area": "District 3 Foreman 3505",
+      "roadway": "SH-51",
+      "description": "MP39/Jct SH-78 MP 39 to MP 70",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow",
+        "Gusty Winds"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Drifting Snow"
+      ],
+      "lastUpdated": "1/1/27, 1:35 PM",
+      "stale": false
+    },
+    {
+      "id": 325586,
+      "area": "District 4 Foreman 480",
+      "roadway": "SH-75",
+      "description": "Jct US-20/Ketchum from MP 102 to MP 128",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:25 PM",
+      "stale": false
+    },
+    {
+      "id": 325587,
+      "area": "District 4 Foreman 480",
+      "roadway": "SH-75",
+      "description": "Ketchum/Sawtooth City from MP 128 to MP 165",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:25 PM",
+      "stale": false
+    },
+    {
+      "id": 325588,
+      "area": "District 5 Foreman 580",
+      "roadway": "US-30",
+      "description": "Fish Creek Summit/Jct SH-34 from MP 376 to MP 387",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Clear"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:30 PM",
+      "stale": false
+    },
+    {
+      "id": 325589,
+      "area": "District 5 Foreman 580",
+      "roadway": "US-30",
+      "description": "Soda Yard/Georgetown Summit from MP 399 to MP 419",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Clear"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:30 PM",
+      "stale": false
+    },
+    {
+      "id": 325590,
+      "area": "District 5 Foreman 580",
+      "roadway": "SH-34",
+      "description": "County Line/US-30 Jct from MP 35 to MP 50",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Clear"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:30 PM",
+      "stale": false
+    },
+    {
+      "id": 325591,
+      "area": "District 5 Foreman 580",
+      "roadway": "SH-34",
+      "description": "Soda Springs/Wayan from MP 58 to MP 94",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Clear"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:30 PM",
+      "stale": false
+    },
+    {
+      "id": 325592,
+      "area": "District 5 Foreman 580",
+      "roadway": "SH-34",
+      "description": "Wayan/Wyoming Line from MP 94 to MP 114",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Clear"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:30 PM",
+      "stale": false
+    },
+    {
+      "id": 325593,
+      "area": "District 1 Foreman 180",
+      "roadway": "I-90",
+      "description": "Wolf Lodge/Kingston from MP 22 to MP 43",
+      "primaryCondition": "Icy Patches",
+      "weatherConditions": [
+        "Cloudy",
+        "Patchy Fog"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:37 PM",
+      "stale": false
+    },
+    {
+      "id": 325598,
+      "area": "District 4 Foreman 470",
+      "roadway": "SH-75",
+      "description": "Shoshone/Jct US-20 from MP 74 to MP 102",
+      "primaryCondition": "Slush",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:43 PM",
+      "stale": false
+    },
+    {
+      "id": 325600,
+      "area": "District 4 Foreman 460",
+      "roadway": "SH-46",
+      "description": "Turkey Lk/Jct US-20 from MP 119 to MP 143",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:56 PM",
+      "stale": false
+    },
+    {
+      "id": 325601,
+      "area": "District 4 Foreman 460",
+      "roadway": "US-20",
+      "description": "Cat Creek Summit/Fairfield from MP 125 to MP 152",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:56 PM",
+      "stale": false
+    },
+    {
+      "id": 325602,
+      "area": "District 4 Foreman 460",
+      "roadway": "US-20",
+      "description": "Fairfield/Jct SH-75 from MP 152 to MP 178",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 4:56 PM",
+      "stale": false
+    },
+    {
+      "id": 325603,
+      "area": "District 6 Foreman 672",
+      "roadway": "SH-75",
+      "description": "Clayton/Challis from MP 217 to MP 244",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Light Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 5:13 PM",
+      "stale": false
+    },
+    {
+      "id": 325604,
+      "area": "District 6 Foreman 672",
+      "roadway": "US-93",
+      "description": "McGowan Creek/Cow Creek Bridge ",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Light Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 5:13 PM",
+      "stale": false
+    },
+    {
+      "id": 325605,
+      "area": "District 6 Foreman 640",
+      "roadway": "US-20",
+      "description": "Chick Creek/Montana Line (Targee Pass) from MP 385 to MP 406",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 5:14 PM",
+      "stale": false
+    },
+    {
+      "id": 325606,
+      "area": "District 6 Foreman 640",
+      "roadway": "SH-87",
+      "description": "Henry\u2019s Lake/Montana Line (Raynolds Pass) from MP 0 to MP 9",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 5:14 PM",
+      "stale": false
+    },
+    {
+      "id": 325617,
+      "area": "District 6 Foreman 670",
+      "roadway": "SH-20",
+      "description": "Arco/MFC",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway"
+      ],
+      "lastUpdated": "1/1/27, 5:37 PM",
+      "stale": false
+    },
+    {
+      "id": 325618,
+      "area": "District 6 Foreman 670",
+      "roadway": "SH-33",
+      "description": "Jct US-20/Butte Co. Line",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway"
+      ],
+      "lastUpdated": "1/1/27, 5:37 PM",
+      "stale": false
+    },
+    {
+      "id": 325627,
+      "area": "District 5 Foreman 590",
+      "roadway": "US-30",
+      "description": "Georgetown Summit/Montpelier from MP 419 to MP 435",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:16 PM",
+      "stale": false
+    },
+    {
+      "id": 325628,
+      "area": "District 5 Foreman 590",
+      "roadway": "US-30",
+      "description": "Montpelier/Wyoming Line (Border Summit) from MP 435 to MP 455",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:16 PM",
+      "stale": false
+    },
+    {
+      "id": 325629,
+      "area": "District 5 Foreman 590",
+      "roadway": "US-89",
+      "description": "Utah Line/Montpelier from MP 0 to MP 25",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:16 PM",
+      "stale": false
+    },
+    {
+      "id": 325630,
+      "area": "District 5 Foreman 590",
+      "roadway": "US-89",
+      "description": "Montpelier/Wyoming LIne from MP 25 to MP 44",
+      "primaryCondition": "Dry",
+      "weatherConditions": [
+        "Cloudy"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 6:16 PM",
+      "stale": false
+    },
+    {
+      "id": 325633,
+      "area": "District 3 Foreman 380",
+      "roadway": "SH-55",
+      "description": "Smiths Ferry/Paddy Flats from MP 97 to MP 134",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 6:18 PM",
+      "stale": false
+    },
+    {
+      "id": 325639,
+      "area": "District 6 Foreman 670",
+      "roadway": "US-93",
+      "description": "Craters of the Moon/Arco",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Heavy Snow",
+        "Gusty Winds"
+      ],
+      "specialConditions": [
+        "Animals on Roadway"
+      ],
+      "lastUpdated": "1/1/27, 6:42 PM",
+      "stale": false
+    },
+    {
+      "id": 325640,
+      "area": "District 6 Foreman 670",
+      "roadway": "US-93",
+      "description": "Arco/Mackay",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Drifting Snow",
+        "Reduced Visibility"
+      ],
+      "lastUpdated": "1/1/27, 6:52 PM",
+      "stale": false
+    },
+    {
+      "id": 325641,
+      "area": "District 6 Foreman 670",
+      "roadway": "US-93",
+      "description": "Mackay/McGowan Creek (willow creek summit)",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Drifting Snow",
+        "Reduced Visibility"
+      ],
+      "lastUpdated": "1/1/27, 6:52 PM",
+      "stale": false
+    },
+    {
+      "id": 325649,
+      "area": "District 3 Foreman 320",
+      "roadway": "US-95",
+      "description": "Council/New Meadows from MP 141 to MP 161",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 7:02 PM",
+      "stale": false
+    },
+    {
+      "id": 325650,
+      "area": "District 3 Foreman 320",
+      "roadway": "US-95",
+      "description": "New Meadows/Pinehurst from MP 161 to MP 182",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 7:02 PM",
+      "stale": false
+    },
+    {
+      "id": 325651,
+      "area": "District 3 Foreman 320",
+      "roadway": "SH-55",
+      "description": "Paddy Flats/New Meadows from MP 134 to MP 156",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 7:02 PM",
+      "stale": false
+    },
+    {
+      "id": 325655,
+      "area": "District 3 Foreman 3901",
+      "roadway": "SH-21",
+      "description": "Idaho CityBeaver Creek Summit from MP 39 to MP 60",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Heavy Rain"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Fallen Tree",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 7:18 PM",
+      "stale": false
+    },
+    {
+      "id": 325656,
+      "area": "District 3 Foreman 3901",
+      "roadway": "SH-21",
+      "description": "Beaver Creek Summit/Grandjean Road from MP 60 to MP 94",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Heavy Rain"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Fallen Tree",
+        "Rock Fall"
+      ],
+      "lastUpdated": "1/1/27, 7:18 PM",
+      "stale": false
+    },
+    {
+      "id": 325657,
+      "area": "District 6 Foreman 675",
+      "roadway": "SH-28",
+      "description": "Lone Pine/Leadore (Gilmore Summit)",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Reduced Visibility"
+      ],
+      "lastUpdated": "1/1/27, 7:28 PM",
+      "stale": false
+    },
+    {
+      "id": 325658,
+      "area": "District 6 Foreman 675",
+      "roadway": "SH-28",
+      "description": "Mud Lake/Lone Pine MP 15 to MP 48",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Cloudy",
+        "Snow"
+      ],
+      "specialConditions": [
+        "Animals on Roadway",
+        "Reduced Visibility"
+      ],
+      "lastUpdated": "1/1/27, 7:28 PM",
+      "stale": false
+    },
+    {
+      "id": 325660,
+      "area": "District 6 Foreman 680",
+      "roadway": "I-15",
+      "description": "Dubois/Montana Line (Monida Pass) from MP 167 to MP 196",
+      "primaryCondition": "Snow Covered",
+      "weatherConditions": [
+        "Heavy Snow"
+      ],
+      "specialConditions": [],
+      "lastUpdated": "1/1/27, 7:33 PM",
+      "stale": false
+    }
+  ]
+}

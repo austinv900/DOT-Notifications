@@ -1,0 +1,57 @@
+{
+  "recordsTotal": 4,
+  "data": [
+    {
+      "id": 17,
+      "type": "Active Closures - Highways And Interstates ",
+      "layerName": "HighwayAndInterStateActiveClosures",
+      "roadwayName": "N McDermott Rd",
+      "description": " Road construction on N McDermott Rd Both Directions from W McMillan Rd to W Chinden Blvd. All lanes closed. 1/30/2023 2:24 PM MT Mon, Tue, Wed, Thu, Fri, Sat, Sun: Active all day <div class='cellSpacer'><i><b>Comments:</b></i> Open to local traffic only.\n\nTraffic Control - Specialty Construction Supply - Brett Ross - O: 208-322-6800 C: 208-859-0158 or James Abbott - C: 208-941-6016 Contractor - CPC - Zane Reed- C: 208-850-2619 or Mike Berg - C: 831-236-7054</div>",
+      "comment": "Open to local traffic only.\n\nTraffic Control - Specialty Construction Supply - Brett Ross - O: 208-322-6800 C: 208-859-0158 or James Abbott - C: 208-941-6016 Contractor - CPC - Zane Reed- C: 208-850-2619 or Mike Berg - C: 831-236-7054",
+      "eventSubType": "roadConstruction",
+      "lastUpdated": "9/9/26, 12:06 PM MT",
+      "isFullClosure": true,
+      "direction": "Both",
+      "locationDescription": "W McMillan Rd | W Chinden Blvd"
+    },
+    {
+      "id": 23,
+      "type": "Roadwork",
+      "layerName": "Construction",
+      "roadwayName": "SH-81",
+      "description": " Work on the shoulder on SH-81 near Poverty Gulch. 7/8/2024 9:29 PM Mon: 12:00 PM - 5:00 PM, Tue, Wed, Thu, Fri, Sat, Sun: Active all day Activities: use caution, warning.",
+      "comment": null,
+      "eventSubType": "workOnTheShoulder",
+      "lastUpdated": "6/11/25, 3:02 PM MT",
+      "isFullClosure": false,
+      "direction": "Unknown",
+      "locationDescription": "Poverty Gulch"
+    },
+    {
+      "id": 45871,
+      "type": "Active Closures - Local Roads ",
+      "layerName": "LocalRoadsActiveClosures",
+      "roadwayName": "I-15-BL",
+      "description": " Road Construction on I-15-BL Both Directions from Commercial St (MP 0) to Willow Ln (MP 0). All lanes closed. 9/14/2026 7:00 AM MT to 1/29/2027 7:00 PM MT Width Restriction: 12ft  Length Restriction: 50ft <div class='cellSpacer'><i><b>Comments:</b></i> Long term bridge construction between Commercial Street and Willow Lane on the I-15 Business Loop. From September 14th to late January, the roadway will be closed to through traffic with a detour route using Holstein Street, Washington Avenue, and Main Street. Follow detour signs and posted speed limits. The width restriction is 12 feet and the length restriction is 50 feet for the detour route.\n\n</div>",
+      "comment": "Long term bridge construction between Commercial Street and Willow Lane on the I-15 Business Loop. From September 14th to late January, the roadway will be closed to through traffic with a detour route using Holstein Street, Washington Avenue, and Main Street. Follow detour signs and posted speed limits. The width restriction is 12 feet and the length restriction is 50 feet for the detour route.\n\n",
+      "eventSubType": "roadConstruction",
+      "lastUpdated": "12/23/26, 9:09 AM MT",
+      "isFullClosure": true,
+      "direction": "Both",
+      "locationDescription": "Commercial St | Willow Ln"
+    },
+    {
+      "id": 64426,
+      "type": "Future Roadwork",
+      "layerName": "FutureRoadwork",
+      "roadwayName": "US-20",
+      "description": " Utility work on US-20 Westbound Near Millstone Dr.  (MP 43). 1 Right lane closed. 1/8/2027 12:00 AM MT to 1/8/2027 5:00 AM MT",
+      "comment": null,
+      "eventSubType": "utilityWork",
+      "lastUpdated": "12/29/26, 3:27 PM MT",
+      "isFullClosure": false,
+      "direction": "West",
+      "locationDescription": "Millstone Dr. "
+    }
+  ]
+}

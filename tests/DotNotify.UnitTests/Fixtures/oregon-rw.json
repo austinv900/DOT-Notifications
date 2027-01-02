@@ -1,0 +1,1117 @@
+{
+  "fields": [
+    {
+      "name": "id",
+      "alias": "Road Weather Report ID",
+      "type": "esriFieldTypeOID"
+    },
+    {
+      "name": "iconType",
+      "alias": "Icon Type",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "activeReport",
+      "alias": "Report Active Flag",
+      "type": "esriFieldTypeString",
+      "length": 5
+    },
+    {
+      "name": "activeSnowZoneCount",
+      "alias": "Active Snow Zone Count",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "chainRestrictionCode",
+      "alias": "Chain Restriction Code",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "chainRestrictionDesc",
+      "alias": "Chain Restriction Description",
+      "type": "esriFieldTypeString",
+      "length": 200
+    },
+    {
+      "name": "chainRestrictionStartMP",
+      "alias": "Chain Restriction Start Mile Point",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "chainRestrictionEndMP",
+      "alias": "Chain Restriction End Mile Point",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "commercialRestrictionCode",
+      "alias": "Commercial Restriction Code",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "commercialRestrictionDesc",
+      "alias": "Commercial Restriction Description",
+      "type": "esriFieldTypeString",
+      "length": 200
+    },
+    {
+      "name": "furtherText",
+      "alias": "Comments",
+      "type": "esriFieldTypeString",
+      "length": 2000
+    },
+    {
+      "name": "linkId",
+      "alias": "State Highway Id",
+      "type": "esriFieldTypeString",
+      "length": 10
+    },
+    {
+      "name": "linkName",
+      "alias": "Route Code",
+      "type": "esriFieldTypeString",
+      "length": 6
+    },
+    {
+      "name": "linkStartMP",
+      "alias": "Start Mile Point",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "linkEndMP",
+      "alias": "End Mile Point",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "locationName",
+      "alias": "Reporting Station Name",
+      "type": "esriFieldTypeString",
+      "length": 30
+    },
+    {
+      "name": "pavementConditionCode",
+      "alias": "Pavement Condition Code",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "pavementConditionDesc",
+      "alias": "Pavement Condition Description",
+      "type": "esriFieldTypeString",
+      "length": 150
+    },
+    {
+      "name": "rain1hr",
+      "alias": "Rainfall Per Hour in Inches",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "snowfall",
+      "alias": "New Snow Thickness in Inches",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "snowDepth",
+      "alias": "Total Snow Thickness in Inches",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "tempCurr",
+      "alias": "Current Temperature in Degrees Fahrenheit",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "tempHigh",
+      "alias": "Highest Temperature in Degrees Fahrenheit",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "tempLow",
+      "alias": "Lowest Temperature in Degrees Fahrenheit",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "weatherConditionCode",
+      "alias": "Weather Condition Code",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "weatherConditionDesc",
+      "alias": "Weather Condition Description",
+      "type": "esriFieldTypeString",
+      "length": 150
+    },
+    {
+      "name": "entryTime",
+      "alias": "Last Update Date and Time",
+      "type": "esriFieldTypeDate"
+    },
+    {
+      "name": "expirationTime",
+      "alias": "Expiration Date and Time",
+      "type": "esriFieldTypeDate"
+    },
+    {
+      "name": "snowZones",
+      "alias": "Associated Snow Zones",
+      "type": "esriFieldTypeString",
+      "length": 200
+    }
+  ],
+  "geometryType": "esriGeometryPoint",
+  "spatialReference": {
+    "wkid": 3857
+  },
+  "features": [
+    {
+      "attributes": {
+        "id": 170,
+        "iconType": 11,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "372",
+        "linkName": "HWY372",
+        "linkStartMP": 9.0,
+        "linkEndMP": 21.98,
+        "locationName": "MT BACHELOR",
+        "pavementConditionCode": 6,
+        "pavementConditionDesc": "Packed Snow",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 34,
+        "tempCurr": 28,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:20:24.143-08:00",
+        "expirationTime": "2027-01-01T23:20:23.983-08:00",
+        "snowZones": [
+          {
+            "id": 2,
+            "route": "Hwy372",
+            "startMP": 9.0,
+            "endMP": 21.98,
+            "description": "Century Drive - West of Bend to Mt. Bachelor Ski Area",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13543139.266778614,
+        "y": 5464649.884954367
+      }
+    },
+    {
+      "attributes": {
+        "id": 60,
+        "iconType": 13,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "1",
+        "linkName": "I-5",
+        "linkStartMP": 66.0,
+        "linkEndMP": 81.0,
+        "locationName": "SEXTON PASS TO STAGE PASS NB",
+        "pavementConditionCode": 1,
+        "pavementConditionDesc": "Bare Pavement",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 3,
+        "tempCurr": 36,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 2,
+        "weatherConditionDesc": "Partly Cloudy",
+        "entryTime": "2027-01-01T15:22:18.403-08:00",
+        "expirationTime": "2027-01-01T23:22:00-08:00",
+        "snowZones": [
+          {
+            "id": 4,
+            "route": "I-5",
+            "startMP": 66.0,
+            "endMP": 81.0,
+            "description": "Smith Hill (Elev. 1730'), Stage Rd Pass (Elev. 1830') and Sexton Mountain Pass (Elev. 1960') Summits - Grants Pass to the Glendale Exit",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13733677.04677858,
+        "y": 5245604.629057999
+      }
+    },
+    {
+      "attributes": {
+        "id": 61,
+        "iconType": 13,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "1",
+        "linkName": "I-5",
+        "linkStartMP": 81.0,
+        "linkEndMP": 66.0,
+        "locationName": "SEXTON PASS TO STAGE PASS SB",
+        "pavementConditionCode": 1,
+        "pavementConditionDesc": "Bare Pavement",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 3,
+        "tempCurr": 36,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 2,
+        "weatherConditionDesc": "Partly Cloudy",
+        "entryTime": "2027-01-01T15:22:30.943-08:00",
+        "expirationTime": "2027-01-01T23:22:00-08:00",
+        "snowZones": [
+          {
+            "id": 4,
+            "route": "I-5",
+            "startMP": 66.0,
+            "endMP": 81.0,
+            "description": "Smith Hill (Elev. 1730'), Stage Rd Pass (Elev. 1830') and Sexton Mountain Pass (Elev. 1960') Summits - Grants Pass to the Glendale Exit",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13733307.466069201,
+        "y": 5273612.8558033435
+      }
+    },
+    {
+      "attributes": {
+        "id": 70,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "1",
+        "linkName": "I-5",
+        "linkStartMP": 11.0,
+        "linkEndMP": 1.0,
+        "locationName": "SISKIYOU SUMMIT SB",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 32,
+        "tempCurr": 31,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:23:48.007-08:00",
+        "expirationTime": "2027-01-01T23:23:00-08:00",
+        "snowZones": [
+          {
+            "id": 3,
+            "route": "I-5",
+            "startMP": 1.0,
+            "endMP": 11.0,
+            "description": "Siskiyou Summit (Elev. 4310) - California State Line to the Talent Exit",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13648080.150734825,
+        "y": 5166108.311225764
+      }
+    },
+    {
+      "attributes": {
+        "id": 71,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "1",
+        "linkName": "I-5",
+        "linkStartMP": 1.0,
+        "linkEndMP": 11.0,
+        "locationName": "SISKIYOU SUMMIT NB",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 32,
+        "tempCurr": 31,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:23:25.123-08:00",
+        "expirationTime": "2027-01-01T23:23:00-08:00",
+        "snowZones": [
+          {
+            "id": 3,
+            "route": "I-5",
+            "startMP": 1.0,
+            "endMP": 11.0,
+            "description": "Siskiyou Summit (Elev. 4310) - California State Line to the Talent Exit",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13648013.359040359,
+        "y": 5166081.3336201655
+      }
+    },
+    {
+      "attributes": {
+        "id": 100,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 1,
+        "commercialRestrictionDesc": "Visibility of less than 500 feet. Oversized loads drive by your permit.",
+        "furtherText": "",
+        "linkId": "6",
+        "linkName": "I-84",
+        "linkStartMP": 250.0,
+        "linkEndMP": 226.0,
+        "locationName": "MEACHAM WB",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 6,
+        "tempCurr": 27,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 4,
+        "weatherConditionDesc": "Ground Fog",
+        "entryTime": "2027-01-01T18:15:07.23-08:00",
+        "expirationTime": "2027-01-02T02:15:07.073-08:00",
+        "snowZones": [
+          {
+            "id": 6,
+            "route": "I-84",
+            "startMP": 216.0,
+            "endMP": 261.0,
+            "description": "(Pendleton to La Grande) Cabbage Hill/Deadman Pass (Elev.3615') - Summit Blue Mountains (Elev. 4193')",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13174387.887602687,
+        "y": 5687410.245539055
+      }
+    },
+    {
+      "attributes": {
+        "id": 101,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 1,
+        "commercialRestrictionDesc": "Visibility of less than 500 feet. Oversized loads drive by your permit.",
+        "furtherText": "",
+        "linkId": "6",
+        "linkName": "I-84",
+        "linkStartMP": 226.0,
+        "linkEndMP": 250.0,
+        "locationName": "MEACHAM EB",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 6,
+        "tempCurr": 27,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 4,
+        "weatherConditionDesc": "Ground Fog",
+        "entryTime": "2027-01-01T18:15:05.387-08:00",
+        "expirationTime": "2027-01-02T02:15:05.23-08:00",
+        "snowZones": [
+          {
+            "id": 6,
+            "route": "I-84",
+            "startMP": 216.0,
+            "endMP": 261.0,
+            "description": "(Pendleton to La Grande) Cabbage Hill/Deadman Pass (Elev.3615') - Summit Blue Mountains (Elev. 4193')",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13187710.604258971,
+        "y": 5714862.660524094
+      }
+    },
+    {
+      "attributes": {
+        "id": 102,
+        "iconType": 13,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 1,
+        "commercialRestrictionDesc": "Visibility of less than 500 feet. Oversized loads drive by your permit.",
+        "furtherText": "",
+        "linkId": "6",
+        "linkName": "I-84",
+        "linkStartMP": 226.0,
+        "linkEndMP": 216.0,
+        "locationName": "CABBAGE HILL WB",
+        "pavementConditionCode": 1,
+        "pavementConditionDesc": "Bare Pavement",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 0,
+        "tempCurr": 32,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 4,
+        "weatherConditionDesc": "Ground Fog",
+        "entryTime": "2027-01-01T15:55:51.003-08:00",
+        "expirationTime": "2027-01-01T23:55:50.857-08:00",
+        "snowZones": [
+          {
+            "id": 6,
+            "route": "I-84",
+            "startMP": 216.0,
+            "endMP": 261.0,
+            "description": "(Pendleton to La Grande) Cabbage Hill/Deadman Pass (Elev.3615') - Summit Blue Mountains (Elev. 4193')",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13204107.965250537,
+        "y": 5715772.619103577
+      }
+    },
+    {
+      "attributes": {
+        "id": 103,
+        "iconType": 13,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 1,
+        "commercialRestrictionDesc": "Visibility of less than 500 feet. Oversized loads drive by your permit.",
+        "furtherText": "",
+        "linkId": "6",
+        "linkName": "I-84",
+        "linkStartMP": 216.0,
+        "linkEndMP": 226.0,
+        "locationName": "CABBAGE HILL EB",
+        "pavementConditionCode": 1,
+        "pavementConditionDesc": "Bare Pavement",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 0,
+        "tempCurr": 32,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 4,
+        "weatherConditionDesc": "Ground Fog",
+        "entryTime": "2027-01-01T15:55:54.38-08:00",
+        "expirationTime": "2027-01-01T23:55:54.243-08:00",
+        "snowZones": [
+          {
+            "id": 6,
+            "route": "I-84",
+            "startMP": 216.0,
+            "endMP": 261.0,
+            "description": "(Pendleton to La Grande) Cabbage Hill/Deadman Pass (Elev.3615') - Summit Blue Mountains (Elev. 4193')",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13206869.801816734,
+        "y": 5714310.685388387
+      }
+    },
+    {
+      "attributes": {
+        "id": 512,
+        "iconType": 11,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "138",
+        "linkName": "ORE138",
+        "linkStartMP": 58.0,
+        "linkEndMP": 83.0,
+        "locationName": "TOKETEE",
+        "pavementConditionCode": 6,
+        "pavementConditionDesc": "Packed Snow",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 12,
+        "tempCurr": 32,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:25:32.013-08:00",
+        "expirationTime": "2027-01-01T23:25:00-08:00",
+        "snowZones": [
+          {
+            "id": 12,
+            "route": "ORE138",
+            "startMP": 58.0,
+            "endMP": 100.82,
+            "description": "North Umpqua - Toketee to US97 Intersection",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13625030.33697438,
+        "y": 5350042.5378384655
+      }
+    },
+    {
+      "attributes": {
+        "id": 520,
+        "iconType": 11,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 3,
+        "chainRestrictionDesc": "Chains Required. Traction tires allowed in place of chains on vehicles under 10,000 GVW and not towing. Vehicles towing must use chains.",
+        "chainRestrictionStartMP": 83.0,
+        "chainRestrictionEndMP": 101.0,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "Chains required. Traction tires allowed in place of chains on vehicles under 10,000 GVW and not towing. Vehicles towing must use chains.",
+        "linkId": "138",
+        "linkName": "ORE138",
+        "linkStartMP": 83.0,
+        "linkEndMP": 100.82,
+        "locationName": "E DIAMOND LAKE SMT",
+        "pavementConditionCode": 6,
+        "pavementConditionDesc": "Packed Snow",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 31,
+        "tempCurr": 25,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:25:44.13-08:00",
+        "expirationTime": "2027-01-01T23:25:00-08:00",
+        "snowZones": [
+          {
+            "id": 12,
+            "route": "ORE138",
+            "startMP": 58.0,
+            "endMP": 100.82,
+            "description": "North Umpqua - Toketee to US97 Intersection",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13585252.543334754,
+        "y": 5325540.57446682
+      }
+    },
+    {
+      "attributes": {
+        "id": 210,
+        "iconType": 11,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 3,
+        "chainRestrictionDesc": "Chains Required. Traction tires allowed in place of chains on vehicles under 10,000 GVW and not towing. Vehicles towing must use chains.",
+        "chainRestrictionStartMP": 0.12,
+        "chainRestrictionEndMP": 5.49,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "173",
+        "linkName": "ORE173",
+        "linkStartMP": 0.12,
+        "linkEndMP": 5.49,
+        "locationName": "TIMBERLINE LODGE",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 113,
+        "tempCurr": 28,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:29:33.417-08:00",
+        "expirationTime": "2027-01-01T23:28:00-08:00",
+        "snowZones": [
+          {
+            "id": 1,
+            "route": "ORE173",
+            "startMP": 0.12,
+            "endMP": 5.49,
+            "description": "Timberline - US26/Government Camp to Timberline Lodge",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13548605.053775804,
+        "y": 5673707.630854072
+      }
+    },
+    {
+      "attributes": {
+        "id": 429,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 2,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "26",
+        "linkName": "ORE35",
+        "linkStartMP": 60.0,
+        "linkEndMP": 62.0,
+        "locationName": "WHITE RIVER",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 70,
+        "tempCurr": 30,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 1,
+        "weatherConditionDesc": "Clear, no precipitation",
+        "entryTime": "2027-01-01T15:29:46.917-08:00",
+        "expirationTime": "2027-01-01T23:29:00-08:00",
+        "snowZones": [
+          {
+            "id": 24,
+            "route": "ORE35",
+            "startMP": 60.0,
+            "endMP": 83.56,
+            "description": "White River - Jct US26 to ODOT Maintenance Station",
+            "active": true
+          },
+          {
+            "id": 45,
+            "route": "US26",
+            "startMP": 42.5,
+            "endMP": 60.0,
+            "description": "Mt Hood (Elev. 3995') - Zigzag to Jct with OR35",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13545756.388006799,
+        "y": 5666296.950053219
+      }
+    },
+    {
+      "attributes": {
+        "id": 430,
+        "iconType": 11,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 3,
+        "chainRestrictionDesc": "Chains Required. Traction tires allowed in place of chains on vehicles under 10,000 GVW and not towing. Vehicles towing must use chains.",
+        "chainRestrictionStartMP": 62.0,
+        "chainRestrictionEndMP": 68.0,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "26",
+        "linkName": "ORE35",
+        "linkStartMP": 62.0,
+        "linkEndMP": 68.0,
+        "locationName": "BENNETT PASS/MT HOOD MEADOWS",
+        "pavementConditionCode": 6,
+        "pavementConditionDesc": "Packed Snow",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 63,
+        "tempCurr": 31,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:34:26.09-08:00",
+        "expirationTime": "2027-01-01T23:34:00-08:00",
+        "snowZones": [
+          {
+            "id": 24,
+            "route": "ORE35",
+            "startMP": 60.0,
+            "endMP": 83.56,
+            "description": "White River - Jct US26 to ODOT Maintenance Station",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13539529.17569269,
+        "y": 5672016.658902129
+      }
+    },
+    {
+      "attributes": {
+        "id": 450,
+        "iconType": 13,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "26",
+        "linkName": "ORE35",
+        "linkStartMP": 68.0,
+        "linkEndMP": 83.55,
+        "locationName": "PARKDALE",
+        "pavementConditionCode": 1,
+        "pavementConditionDesc": "Bare Pavement",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 3,
+        "tempCurr": 35,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:34:43.387-08:00",
+        "expirationTime": "2027-01-01T23:34:00-08:00",
+        "snowZones": [
+          {
+            "id": 24,
+            "route": "ORE35",
+            "startMP": 60.0,
+            "endMP": 83.56,
+            "description": "White River - Jct US26 to ODOT Maintenance Station",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13534055.59633115,
+        "y": 5691651.8913288545
+      }
+    },
+    {
+      "attributes": {
+        "id": 460,
+        "iconType": 13,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "18",
+        "linkName": "ORE58",
+        "linkStartMP": 48.7,
+        "linkEndMP": 69.52,
+        "locationName": "WILLAMETTE PASS",
+        "pavementConditionCode": 1,
+        "pavementConditionDesc": "Bare Pavement",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 0,
+        "tempCurr": 40,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:34:55.723-08:00",
+        "expirationTime": "2027-01-01T23:34:00-08:00",
+        "snowZones": [
+          {
+            "id": 29,
+            "route": "ORE58",
+            "startMP": 48.7,
+            "endMP": 69.52,
+            "description": "Willamette Pass Summit (Elev. 5128') - East of McCreadie Springs to Odell Lake",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13585289.278766712,
+        "y": 5403931.419044667
+      }
+    },
+    {
+      "attributes": {
+        "id": 465,
+        "iconType": 11,
+        "activeReport": true,
+        "activeSnowZoneCount": 2,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "18",
+        "linkName": "ORE58",
+        "linkStartMP": 77.42,
+        "linkEndMP": 70.0,
+        "locationName": "WILLAMETTE PASS EAST",
+        "pavementConditionCode": 6,
+        "pavementConditionDesc": "Packed Snow",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 11,
+        "tempCurr": 28,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T15:26:18-08:00",
+        "expirationTime": "2027-01-01T23:25:00-08:00",
+        "snowZones": [
+          {
+            "id": 27,
+            "route": "ORE58",
+            "startMP": 77.42,
+            "endMP": 70.0,
+            "description": "Willamette Pass East EB - Odell Butte to Crescent Lake Jct",
+            "active": true
+          },
+          {
+            "id": 28,
+            "route": "ORE58",
+            "startMP": 86.45,
+            "endMP": 70.0,
+            "description": "Willamette Pass East WB - OR58/US97 Jct to Crescent Lake Jct",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13564050.63312122,
+        "y": 5377067.411413814
+      }
+    },
+    {
+      "attributes": {
+        "id": 140,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "16",
+        "linkName": "US20",
+        "linkStartMP": 71.59,
+        "linkEndMP": 88.0,
+        "locationName": "SANTIAM PASS SMT",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 36,
+        "tempCurr": 26,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 3,
+        "weatherConditionDesc": "Overcast",
+        "entryTime": "2027-01-01T16:09:43.983-08:00",
+        "expirationTime": "2027-01-02T00:09:00-08:00",
+        "snowZones": [
+          {
+            "id": 36,
+            "route": "US20",
+            "startMP": 52.5,
+            "endMP": 88.0,
+            "description": "Tombstone Pass Summit (Elev. 4236')/Santiam Pass Summit (Elev. 4817') - Fernview Campground (Upper Soda) to east of Suttle Lake Loop Rd (USFS 2070)",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13564593.872236215,
+        "y": 5531156.1730607385
+      }
+    },
+    {
+      "attributes": {
+        "id": 150,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 1,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "16",
+        "linkName": "US20",
+        "linkStartMP": 52.5,
+        "linkEndMP": 71.59,
+        "locationName": "TOMBSTONE",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 34,
+        "tempCurr": 32,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 1,
+        "weatherConditionDesc": "Clear, no precipitation",
+        "entryTime": "2027-01-01T15:16:16.837-08:00",
+        "expirationTime": "2027-01-01T23:16:00-08:00",
+        "snowZones": [
+          {
+            "id": 36,
+            "route": "US20",
+            "startMP": 52.5,
+            "endMP": 88.0,
+            "description": "Tombstone Pass Summit (Elev. 4236')/Santiam Pass Summit (Elev. 4817') - Fernview Campground (Upper Soda) to east of Suttle Lake Loop Rd (USFS 2070)",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13605044.035600135,
+        "y": 5528997.655399978
+      }
+    },
+    {
+      "attributes": {
+        "id": 200,
+        "iconType": 12,
+        "activeReport": true,
+        "activeSnowZoneCount": 3,
+        "chainRestrictionCode": 1,
+        "chainRestrictionDesc": "Carry Chains or Traction Tires",
+        "chainRestrictionStartMP": null,
+        "chainRestrictionEndMP": null,
+        "commercialRestrictionCode": 0,
+        "commercialRestrictionDesc": "<No Restriction>",
+        "furtherText": "",
+        "linkId": "26",
+        "linkName": "US26",
+        "linkStartMP": 42.5,
+        "linkEndMP": 60.0,
+        "locationName": "GOVERNMENT CAMP",
+        "pavementConditionCode": 2,
+        "pavementConditionDesc": "Spots of Ice",
+        "rain1hr": null,
+        "snowfall": 0,
+        "snowDepth": 56,
+        "tempCurr": 30,
+        "tempHigh": null,
+        "tempLow": null,
+        "weatherConditionCode": 1,
+        "weatherConditionDesc": "Clear, no precipitation",
+        "entryTime": "2027-01-01T15:28:50.17-08:00",
+        "expirationTime": "2027-01-01T23:28:00-08:00",
+        "snowZones": [
+          {
+            "id": 24,
+            "route": "ORE35",
+            "startMP": 60.0,
+            "endMP": 83.56,
+            "description": "White River - Jct US26 to ODOT Maintenance Station",
+            "active": true
+          },
+          {
+            "id": 45,
+            "route": "US26",
+            "startMP": 42.5,
+            "endMP": 60.0,
+            "description": "Mt Hood (Elev. 3995') - Zigzag to Jct with OR35",
+            "active": true
+          },
+          {
+            "id": 46,
+            "route": "US26",
+            "startMP": 25.12,
+            "endMP": 42.5,
+            "description": "Sandy to Zigzag",
+            "active": true
+          }
+        ]
+      },
+      "geometry": {
+        "x": -13557974.815314569,
+        "y": 5670818.288469585
+      }
+    }
+  ]
+}
