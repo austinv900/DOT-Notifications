@@ -1,0 +1,65 @@
+{
+  "recordsTotal": 6,
+  "data": [
+    {
+      "DT_RowId": "574",
+      "name": "D4 - Wood River",
+      "roadway": "SH-75",
+      "airTemperature": "27.3",
+      "surfaceTemperature": "28.0",
+      "precipitation": "Medium Snow",
+      "pavementCondition": "Snow",
+      "lastUpdated": "Jan 1 2027, 7:30 PM"
+    },
+    {
+      "DT_RowId": "609",
+      "name": "D6 - Monida",
+      "roadway": "I-15",
+      "airTemperature": "31.3",
+      "surfaceTemperature": "30.7",
+      "precipitation": "Medium Snow",
+      "pavementCondition": "Snow",
+      "lastUpdated": "Jan 1 2027, 7:30 PM"
+    },
+    {
+      "DT_RowId": "639",
+      "name": "D1 - Lookout Pass",
+      "roadway": "I-90",
+      "airTemperature": "28.9",
+      "surfaceTemperature": "27.0",
+      "precipitation": "No Precipitation",
+      "pavementCondition": "Wet",
+      "lastUpdated": "Jan 1 2027, 7:30 PM"
+    },
+    {
+      "DT_RowId": "643",
+      "name": "D1 - 4th of July Pass",
+      "roadway": "I-90",
+      "airTemperature": "31.5",
+      "surfaceTemperature": "29.1",
+      "precipitation": "No Precipitation",
+      "pavementCondition": "Wet",
+      "lastUpdated": "Jan 1 2027, 7:30 PM"
+    },
+    {
+      "DT_RowId": "716",
+      "name": "D2 - Lolo Pass",
+      "roadway": "US-12",
+      "airTemperature": "25.2",
+      "surfaceTemperature": "25.7",
+      "precipitation": "No Precipitation",
+      "pavementCondition": "Slushy",
+      "lastUpdated": "Jan 1 2027, 7:30 PM"
+    },
+    {
+      "DT_RowId": "2708",
+      "name": "D6 - Lost Trail Pass",
+      "roadway": "US-93",
+      "airTemperature": "21.7",
+      "surfaceTemperature": "22.6",
+      "precipitation": "Light Snow",
+      "pavementCondition": "Snow",
+      "lastUpdated": "Jan 1 2027, 7:30 PM"
+    }
+  ]
+}

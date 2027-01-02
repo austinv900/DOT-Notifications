@@ -11,6 +11,8 @@
     <ProjectReference Include="../../src/DotNotify.Core/DotNotify.Core.csproj" />
     <ProjectReference Include="../../src/DotNotify.Web/DotNotify.Web.csproj" />
     <ProjectReference Include="../../plugins/DotNotify.Plugin.Wsdot/DotNotify.Plugin.Wsdot.csproj" />
+    <ProjectReference Include="../../plugins/DotNotify.Plugin.Idaho/DotNotify.Plugin.Idaho.csproj" />
+    <ProjectReference Include="../../plugins/DotNotify.Plugin.Oregon/DotNotify.Plugin.Oregon.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

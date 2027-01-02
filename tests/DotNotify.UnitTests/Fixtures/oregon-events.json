@@ -1,0 +1,282 @@
+{
+  "fields": [
+    {
+      "name": "incidentId",
+      "alias": "Incident ID",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "tocsIncidentId",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "type",
+      "alias": "Event Type",
+      "type": "esriFieldTypeString",
+      "length": 10
+    },
+    {
+      "name": "lastUpdated",
+      "alias": "Last Updated",
+      "type": "esriFieldTypeString",
+      "length": 19
+    },
+    {
+      "name": "startTime",
+      "alias": "Start Time",
+      "type": "esriFieldTypeString",
+      "length": 19
+    },
+    {
+      "name": "locationName",
+      "alias": "Location Name",
+      "type": "esriFieldTypeString",
+      "length": 50
+    },
+    {
+      "name": "route",
+      "alias": "Route Name",
+      "type": "esriFieldTypeString",
+      "length": 6
+    },
+    {
+      "name": "eventTypeId",
+      "alias": "Event Type ID",
+      "type": "esriFieldTypeString",
+      "length": 2
+    },
+    {
+      "name": "eventTypeName",
+      "alias": "Event Type Name",
+      "type": "esriFieldTypeString",
+      "length": 50
+    },
+    {
+      "name": "eventSubTypeId",
+      "alias": "Event Sub Type ID",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "eventSubTypeName",
+      "alias": "Event Sub Type Name",
+      "type": "esriFieldTypeString",
+      "length": 50
+    },
+    {
+      "name": "odotCategoryID",
+      "alias": "Category ID",
+      "type": "esriFieldTypeString",
+      "length": 1
+    },
+    {
+      "name": "odotCategoryDescript",
+      "alias": "Category Description",
+      "type": "esriFieldTypeString",
+      "length": 50
+    },
+    {
+      "name": "odotSeverityID",
+      "alias": "Severity ID",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "odotSeverityDescript",
+      "alias": "Severity Description",
+      "type": "esriFieldTypeString",
+      "length": 100
+    },
+    {
+      "name": "iconType",
+      "alias": "Icon Type",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "beginMP",
+      "alias": "Begin Milepost",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "beginMarker",
+      "alias": "Begin Marker",
+      "type": "esriFieldTypeString",
+      "length": 200
+    },
+    {
+      "name": "endMP",
+      "alias": "End Milepost",
+      "type": "esriFieldTypeInteger"
+    },
+    {
+      "name": "endMarker",
+      "alias": "End Marker",
+      "type": "esriFieldTypeString",
+      "length": 200
+    },
+    {
+      "name": "startLatitude",
+      "alias": "Start Latitude",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "startLongitude",
+      "alias": "Start Longitude",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "endLatitude",
+      "alias": "End Latitude",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "endLongitude",
+      "alias": "End Longitude",
+      "type": "esriFieldTypeDouble"
+    },
+    {
+      "name": "incidentDirection",
+      "alias": "Incdident Direction",
+      "type": "esriFieldTypeString",
+      "length": 2
+    },
+    {
+      "name": "odotOffHwyCD",
+      "alias": "Off Highway Code",
+      "type": "esriFieldTypeString",
+      "length": 2
+    },
+    {
+      "name": "odotOffHwyDescription",
+      "alias": "Off Highway Description",
+      "type": "esriFieldTypeString",
+      "length": 50
+    },
+    {
+      "name": "publicContact",
+      "alias": "Public Contact",
+      "type": "esriFieldTypeString",
+      "length": 100
+    },
+    {
+      "name": "publiContactPhone",
+      "alias": "Contact Phone",
+      "type": "esriFieldTypeString",
+      "length": 20
+    },
+    {
+      "name": "infoUrl",
+      "alias": "Info URL",
+      "type": "esriFieldTypeString",
+      "length": 255
+    },
+    {
+      "name": "comments",
+      "alias": "Comments",
+      "type": "esriFieldTypeString",
+      "length": 255
+    },
+    {
+      "name": "tmdOther",
+      "alias": "Other",
+      "type": "esriFieldTypeString",
+      "length": 255
+    },
+    {
+      "name": "delayInfo",
+      "alias": "Delay Info",
+      "type": "esriFieldTypeString",
+      "length": 20
+    }
+  ],
+  "geometryType": "esriGeometryPoint",
+  "spatialReference": {
+    "wkid": 3857
+  },
+  "features": [
+    {
+      "attributes": {
+        "incidentId": 690736,
+        "tocsEventId": "24T041563",
+        "type": "EVENT",
+        "lastUpdated": "2026-11-25T06:56:52-08:00",
+        "startTime": "2024-05-27T08:00:00-07:00",
+        "locationName": "PACIFIC",
+        "route": "I-5",
+        "eventTypeId": "RW",
+        "eventTypeName": "Road Work",
+        "eventSubTypeId": 325,
+        "eventSubTypeName": "Road Construction",
+        "odotCategoryID": "C",
+        "odotCategoryDescript": "Construction",
+        "odotSeverityID": 1,
+        "odotSeverityDescript": "Estimated delay under 20 minutes",
+        "iconType": 9,
+        "beginMP": 277.39,
+        "beginMarker": "I-5, 5 miles North of Woodburn",
+        "endMP": 279.45,
+        "endMarker": "I-5, 5 miles South of Wilsonville",
+        "startLatitude": 45.21797,
+        "startLongitude": -122.81985,
+        "endLatitude": 45.24388,
+        "endLongitude": -122.7992,
+        "incidentDirection": "NB",
+        "publicContact": "ODOT/NWTOC Salem",
+        "publicContactPhone": "5033620457",
+        "infoUrl": "",
+        "comments": "Road construction is occurring. Prepare to slow. Watch for workers.",
+        "tmddOther": "Crews working daily, Sunday through Thursday with occasional night and weekend work. Up to two lanes closed nightly in either direction on I-5 from 8 p.m. to 8 a.m. Other roads in the project area to have single lane closures as needed from 9 p.m. to 6 a.m. Reduced speed to 55 mph in the work zone. \r\n<!--Links Start Here-->\r\n[Link to Additional Information](https://www.oregon.gov/odot/projects/pages/project-details.aspx?project=22505)",
+        "odotOffHwyCD": "",
+        "odotOffHwyDescription": "",
+        "lanesAffected": [],
+        "files": [],
+        "delayInfo": []
+      },
+      "geometry": {
+        "x": -13672243.161306,
+        "y": 5655901.922838
+      }
+    },
+    {
+      "attributes": {
+        "incidentId": 819941,
+        "tocsEventId": "25T080070",
+        "type": "EVENT",
+        "lastUpdated": "2027-01-01T18:07:06-08:00",
+        "startTime": "2025-09-24T14:09:20.89-07:00",
+        "locationName": "PACIFIC",
+        "route": "I-5",
+        "eventTypeId": "RW",
+        "eventTypeName": "Road Work",
+        "eventSubTypeId": 325,
+        "eventSubTypeName": "Road Construction",
+        "odotCategoryID": "C",
+        "odotCategoryDescript": "Construction",
+        "odotSeverityID": 7,
+        "odotSeverityDescript": "No to Minimum Delay",
+        "iconType": 9,
+        "beginMP": 301.5,
+        "beginMarker": "I-5, 1 mile South of I-405 North Interchange",
+        "endMP": 303.0,
+        "endMarker": "I-5, 1 mile South of Portland, Intersection with Going St",
+        "startLatitude": 45.52309,
+        "startLongitude": -122.66555,
+        "endLatitude": 45.54305,
+        "endLongitude": -122.67436,
+        "incidentDirection": "SB",
+        "publicContact": "ODOT/TMOC Portland",
+        "publicContactPhone": "",
+        "infoUrl": "",
+        "comments": "Traffic Impacts: I-5 lane and ramp closures.",
+        "tmddOther": "\u2022 Overnight right lane closures of I-5 southbound between Moda Center and Morrison Bridge between 12/7-12/10 from 10 p.m. to 5 a.m. each night for I-5 bridge work. \u2022 Overnight closures of I-5 SB Exit 301 to I-84 on 12/8, 12/9, and 12/10 from 10 p.m. to 5 a.m. each night for bridge and barrier work. Detours required \u2013 follow signed detour routes. \r\n<!--Links Start Here-->\r\n[Link to Additional Information](https://i5rosequarter.org/current-construction-travel-impacts/)",
+        "odotOffHwyCD": "",
+        "odotOffHwyDescription": "",
+        "lanesAffected": [],
+        "files": [],
+        "delayInfo": []
+      },
+      "geometry": {
+        "x": -13655066.563877,
+        "y": 5704250.674078
+      }
+    }
+  ]
+}

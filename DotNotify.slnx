@@ -3,6 +3,8 @@
   <Project Path="src/DotNotify.Core/DotNotify.Core.csproj" />
   <Project Path="src/DotNotify.Web/DotNotify.Web.csproj" />
   <Project Path="plugins/DotNotify.Plugin.Wsdot/DotNotify.Plugin.Wsdot.csproj" />
+  <Project Path="plugins/DotNotify.Plugin.Idaho/DotNotify.Plugin.Idaho.csproj" />
+  <Project Path="plugins/DotNotify.Plugin.Oregon/DotNotify.Plugin.Oregon.csproj" />
   <Project Path="examples/SamplePlugin/SamplePlugin.csproj" />
   <Project Path="tests/DotNotify.TestHost/DotNotify.TestHost.csproj" />
   <Project Path="tests/DotNotify.UnitTests/DotNotify.UnitTests.csproj" />

@@ -29,7 +29,9 @@ for (let i = 0; ; i++) {
 await step('conditions show live passes without signing in', async () => {
   await page.goto(base);
   await page.getByText('Snoqualmie Pass').first().waitFor();
-  assert.equal(await page.locator('.card').count(), 16);
+  await page.getByText('Lookout Pass').first().waitFor();
+  await page.getByText('Santiam Pass').first().waitFor();
+  assert.ok(await page.locator('.card').count() > 16);
   await shot('conditions');
   await page.getByLabel('Filter by pass or road').fill('us 2');
   await page.locator('.card').filter({ hasText: 'Stevens Pass' }).waitFor();
@@ -98,6 +100,8 @@ await step('test, pause and turn a command off', async () => {
 await step('upload, start, configure and remove a plugin', async () => {
   await page.goto(base + '/plugins');
   await page.getByText('Washington (WSDOT)').first().waitFor();
+  await page.getByText('Idaho (ITD)').first().waitFor();
+  await page.getByText('Oregon (ODOT)').first().waitFor();
   await page.getByLabel('Plugin password').fill('wrong password');
   await page.locator('input[type=file]').setInputFiles('/files/sample.zip');
   await toast("That password isn't right");

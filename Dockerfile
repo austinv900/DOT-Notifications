@@ -9,6 +9,8 @@ RUN dotnet restore DotNotify.slnx
 FROM build AS publish
 RUN dotnet publish src/DotNotify.Web -c Release --no-restore -o /app /p:UseAppHost=false \
  && dotnet publish plugins/DotNotify.Plugin.Wsdot -c Release --no-restore -o /app/plugins/wsdot \
+ && dotnet publish plugins/DotNotify.Plugin.Idaho -c Release --no-restore -o /app/plugins/idaho \
+ && dotnet publish plugins/DotNotify.Plugin.Oregon -c Release --no-restore -o /app/plugins/oregon \
  && mkdir /data
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
